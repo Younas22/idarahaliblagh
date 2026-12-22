@@ -41,9 +41,10 @@ function sky() {
     hero.dataset.sky = phase;
     // The sun crosses from east (right) to west (left); the moon takes over at night.
     const day = (now - t.sunrise) / (t.maghrib - t.sunrise);
-    const f = phase === 'isha' ? 0.85 : Math.min(1, Math.max(0, day));
-    hero.style.setProperty('--x', (0.95 - f * 0.9).toFixed(3));
-    hero.style.setProperty('--y', (0.12 + Math.sin(f * Math.PI) * 0.8).toFixed(3));
+    const night = phase === 'isha'; // the moon hangs between the two lamps
+    const f = Math.min(1, Math.max(0, day));
+    hero.style.setProperty('--x', night ? 0.5 : (0.95 - f * 0.9).toFixed(3));
+    hero.style.setProperty('--y', night ? 1.02 : (0.12 + Math.sin(f * Math.PI) * 0.8).toFixed(3));
   }
   const hijri = $('[data-hijri]');
   if (hijri) {
