@@ -9,7 +9,7 @@ Public website (Urdu and English) and admin panel for idarahaliblagh.org. PHP 8.
 
 Every push to `main` deploys to idarahaliblagh.org through Hostinger's GitHub connection.
 
-The admin panel is at `/admin`. Uploaded files are stored in `uploads/`, which git ignores.
+The admin panel is at `/admin`. Uploaded files are stored in `idarah-data/`, also above `public_html`, because each deploy empties `public_html`. `index.php` serves them at `/uploads/...`.
 
 ## Local development
 ```
