@@ -215,7 +215,7 @@ function upload_chunk(): never
     $kind = input('kind', 10);
     $chunk = $_FILES['chunk'] ?? null;
     if (!preg_match('/^[a-f0-9-]{10,40}$/', $id) || $i < 0 || $total < 1 || $total > 1500 || $i >= $total || !$chunk || $chunk['error'] !== UPLOAD_ERR_OK || $chunk['size'] > 5_000_000) $out(['error' => t('اپ لوڈ مکمل نہ ہو سکا۔', 'The upload did not finish.')], 422);
-    $dir = ROOT . '/storage/tmp';
+    $dir = data_dir() . '/tmp';
     if (!is_dir($dir)) mkdir($dir, 0755, true);
     foreach (glob("$dir/*.part") ?: [] as $old) if (filemtime($old) < time() - 86400) @unlink($old);
     $part = "$dir/" . user()['id'] . "-$id.part";
@@ -236,8 +236,8 @@ function media_page(bool $post, string $id, string $act): never
     if ($post && $act === 'delete') {
         need('media', 'delete');
         $f = row('SELECT * FROM media WHERE id=?', [(int) $id]) ?? missing();
-        $real = realpath(ROOT . $f['path']);
-        if ($real && str_starts_with($real, realpath(ROOT . '/uploads') . '/')) unlink($real);
+        $real = realpath(upload_file($f['path']));
+        if ($real && str_starts_with($real, realpath(upload_file('/uploads')) . '/')) unlink($real);
         q('DELETE FROM media WHERE id=?', [$f['id']]);
         done('فائل حذف ہو گئی۔', 'File deleted.', '/media');
     }

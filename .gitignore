@@ -1,8 +1,5 @@
 node_modules/
 config.local.php
-/uploads/*
-!/uploads/.htaccess
-!/uploads/index.html
 /storage/*
 !/storage/.htaccess
 .DS_Store

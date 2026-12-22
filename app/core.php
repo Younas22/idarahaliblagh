@@ -22,6 +22,15 @@ function config(): ?array
     return null;
 }
 
+/** Uploads live beside the config, because a Hostinger deploy empties public_html. */
+function data_dir(): string
+{
+    return @is_file(config_paths()[0]) ? dirname(ROOT) . '/idarah-data' : ROOT . '/storage/data';
+}
+
+/** Turns a stored path such as /uploads/2026/12/ab.webp into its place on disk. */
+function upload_file(string $path): string { return data_dir() . $path; }
+
 /* ---------- Database ---------- */
 
 function connect(array $c): PDO
@@ -254,13 +263,58 @@ function store_upload(string $tmp, string $original, string $kind): array
     }
     if (!$found) throw new RuntimeException('یہ فائل قبول نہیں۔ This file type is not allowed.');
     $dir = '/uploads/' . date('Y/m');
-    if (!is_dir(ROOT . $dir)) mkdir(ROOT . $dir, 0755, true);
+    if (!is_dir(upload_file($dir)) && !@mkdir(upload_file($dir), 0755, true)) throw new RuntimeException('Could not create the uploads folder.');
     $path = $dir . '/' . bin2hex(random_bytes(8)) . '.' . $ext;
-    if ($found === 'image' && $ext !== 'gif') $path = shrink_image($tmp, ROOT . $path, $path);
-    elseif (!rename($tmp, ROOT . $path)) throw new RuntimeException('Could not save the file.');
-    @chmod(ROOT . $path, 0644);
-    $id = insert('media', ['path' => $path, 'kind' => $found, 'name' => mb_substr(basename($original), 0, 190), 'size' => filesize(ROOT . $path), 'user_id' => user()['id'] ?? null]);
+    if ($found === 'image' && $ext !== 'gif') $path = shrink_image($tmp, upload_file($path), $path);
+    elseif (!rename($tmp, upload_file($path))) throw new RuntimeException('Could not save the file.');
+    @chmod(upload_file($path), 0644);
+    $id = insert('media', ['path' => $path, 'kind' => $found, 'name' => mb_substr(basename($original), 0, 190), 'size' => filesize(upload_file($path)), 'user_id' => user()['id'] ?? null]);
     return ['id' => $id, 'path' => $path, 'kind' => $found];
+}
+
+/** Sends an uploaded file. Videos are answered in 4 MB ranges, so seeking works and no request runs long. */
+function serve_upload(string $path): never
+{
+    $file = upload_file($path);
+    $ext = pathinfo($path, PATHINFO_EXTENSION);
+    $mime = array_merge(...array_values(UPLOAD_TYPES))[$ext] ?? null;
+    if (!$mime || !preg_match('#^/uploads/\d{4}/\d{2}/[a-f0-9]{16}\.\w+$#', $path) || !is_file($file)) {
+        http_response_code(404);
+        exit('Not found');
+    }
+    while (ob_get_level()) ob_end_clean();
+    $size = filesize($file);
+    $tag = '"' . basename($path, ".$ext") . '"';
+    header("Content-Type: $mime");
+    header('X-Content-Type-Options: nosniff');
+    header('Cache-Control: public, max-age=31536000, immutable');
+    header("ETag: $tag");
+    header('Accept-Ranges: bytes');
+    if (($_SERVER['HTTP_IF_NONE_MATCH'] ?? '') === $tag) {
+        http_response_code(304);
+        exit;
+    }
+    [$from, $to] = [0, $size - 1];
+    if (preg_match('/^bytes=(\d*)-(\d*)$/', $_SERVER['HTTP_RANGE'] ?? '', $m) && $m[1] . $m[2] !== '') {
+        $from = $m[1] === '' ? max(0, $size - (int) $m[2]) : (int) $m[1];
+        $to = min($m[1] === '' || $m[2] === '' ? $size - 1 : (int) $m[2], $size - 1, $from + 4_194_303);
+        if ($from > $to) {
+            http_response_code(416);
+            header("Content-Range: bytes */$size");
+            exit;
+        }
+        http_response_code(206);
+        header("Content-Range: bytes $from-$to/$size");
+    }
+    header('Content-Length: ' . ($to - $from + 1));
+    if ($_SERVER['REQUEST_METHOD'] === 'HEAD') exit;
+    $in = fopen($file, 'rb');
+    fseek($in, $from);
+    for ($left = $to - $from + 1; $left > 0 && !feof($in) && !connection_aborted(); $left -= strlen($part)) {
+        echo $part = (string) fread($in, min(262144, $left));
+        flush();
+    }
+    exit;
 }
 
 /** Large photos become a 1800px WebP so pages stay light on mobile data. */

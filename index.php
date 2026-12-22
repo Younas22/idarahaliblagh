@@ -13,6 +13,8 @@ if (!config()) {
     exit;
 }
 
+if (str_starts_with($path, 'uploads/')) serve_upload('/' . $path);
+
 migrate_if_needed();
 
 if ($path === 'admin' || str_starts_with($path, 'admin/')) {
