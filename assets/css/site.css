@@ -74,10 +74,8 @@ a:hover > .arrow { translate: .3rem; }
 .sky[data-sky="isha"] { --s1: #031214; --s2: #07292d; --s3: #0f4b50; --mark: #020d0f; --sun: #eaf3f0; --glow: rgb(210 235 235 / .22); --stars: 1; }
 .sky::after { content: ""; position: absolute; inset: 0; z-index: -1; opacity: var(--stars); background-image: radial-gradient(1.4px 1.4px at 12% 18%, #fff, transparent), radial-gradient(1px 1px at 28% 42%, #fff, transparent), radial-gradient(1.6px 1.6px at 44% 12%, #fff, transparent), radial-gradient(1px 1px at 58% 30%, #fff, transparent), radial-gradient(1.4px 1.4px at 71% 16%, #fff, transparent), radial-gradient(1px 1px at 83% 38%, #fff, transparent), radial-gradient(1.6px 1.6px at 93% 10%, #fff, transparent), radial-gradient(1px 1px at 6% 52%, #fff, transparent); animation: twinkle 5s ease-in-out infinite alternate; }
 @keyframes twinkle { to { opacity: calc(var(--stars) * .55); } }
-.orb { position: absolute; z-index: 0; width: clamp(4.5rem, 9vw, 8rem); aspect-ratio: 1; border-radius: 50%; background: var(--sun); box-shadow: 0 0 4rem 1.5rem var(--glow); left: calc(var(--x0) + var(--x, .5) * 42%); top: calc((1 - var(--y, .7)) * 78%); --x0: 53%; translate: -50% 0; animation: orb-in 1.6s cubic-bezier(.2, .8, .2, 1) both; }
+.orb { position: absolute; z-index: 0; width: clamp(4.5rem, 9vw, 8rem); aspect-ratio: 1; border-radius: 50%; background: var(--sun); box-shadow: 0 0 4rem 1.5rem var(--glow); left: calc(var(--x, .5) * 120% - 10%); top: calc((1 - var(--y, .7)) * 75%); translate: -50% 0; animation: orb-in 1.6s cubic-bezier(.2, .8, .2, 1) both; }
 .sky[data-sky="isha"] .orb { width: clamp(3rem, 5vw, 4.5rem); background: transparent; box-shadow: inset -.9rem -.2rem 0 0 var(--sun); filter: drop-shadow(0 0 1.2rem var(--glow)); }
-[dir="rtl"] .orb { --x0: 5%; }
-@media (max-width: 1023px) { .sky .orb { left: calc(var(--x, .5) * 100%); top: calc(52% + (1 - var(--y, .7)) * 26%); } }
 @keyframes orb-in { from { opacity: 0; transform: translateY(12rem); } }
 .skyline { position: relative; color: var(--mark); }
 .skyline svg { position: relative; z-index: 1; width: 100%; height: auto; display: block; overflow: visible; }

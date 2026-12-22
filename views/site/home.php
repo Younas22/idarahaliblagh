@@ -13,7 +13,6 @@ $prayers = ['fajr' => t('فجر', 'Fajr'), 'dhuhr' => t('ظہر', 'Dhuhr'), 'asr
 $glyphs = ['book', 'pen', 'cap', 'arch'];
 ?>
 <section class="sky" data-sky="<?= $phase ?>">
-  <span class="orb" aria-hidden="true"></span>
   <div class="relative z-10 mx-auto grid max-w-6xl items-end gap-4 px-5 pt-9 lg:min-h-[37rem] lg:grid-cols-[1.05fr_1fr] lg:gap-12 lg:pt-14 lg:pb-7">
     <div class="self-center lg:pb-16">
       <h1 class="calli w-[min(100%,19rem)] lg:w-[29rem]"><?= svg('calligraphy') ?></h1>
@@ -24,7 +23,7 @@ $glyphs = ['book', 'pen', 'cap', 'arch'];
         <a href="<?= url('page/about') ?>" class="btn btn-glass"><?= t('ادارے کا تعارف', 'About the Idarah') ?></a>
       </div>
     </div>
-    <div class="skyline mx-auto w-[min(66%,14.5rem)] lg:w-full lg:max-w-[27rem]"><?= svg('mark') ?></div>
+    <div class="skyline mx-auto w-[min(66%,14.5rem)] lg:w-full lg:max-w-[27rem]"><span class="orb" aria-hidden="true"></span><?= svg('mark') ?></div>
   </div>
 </section>
 

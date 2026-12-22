@@ -41,7 +41,7 @@ function sky() {
     hero.dataset.sky = phase;
     // The sun crosses from east (right) to west (left); the moon takes over at night.
     const day = (now - t.sunrise) / (t.maghrib - t.sunrise);
-    const f = phase === 'isha' ? 0.72 : Math.min(1, Math.max(0, day));
+    const f = phase === 'isha' ? 0.85 : Math.min(1, Math.max(0, day));
     hero.style.setProperty('--x', (0.92 - f * 0.84).toFixed(3));
     hero.style.setProperty('--y', (0.12 + Math.sin(f * Math.PI) * 0.8).toFixed(3));
   }
