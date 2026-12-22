@@ -22,8 +22,8 @@ Dignified, plain Urdu; clear English. Write "Idarah Al-Iblagh". Never attribute 
 
 ## Brand
 - Teal `#13767b`, bronze `#986128`. Light and dark tokens are in `assets/src/tailwind.css` (bg, surface, tint, ink, muted, line, primary, accent). Use the tokens, not raw colours.
-- Logo files in `assets/img`: `mark.svg` (arches), `calligraphy.svg` (name), `logo.svg`. They take the text colour.
-- Motifs, all taken from the logo: the pointed arch (`.door`), the square dot (`.nuqta`), and the home page sky that follows prayer times in Sadiqabad. Do not add other ornaments.
+- Admins can upload Urdu and English logos in Settings and choose which shows in the top menu and footer (`logo_html()`). Built-in logo files in `assets/img`: `mark.svg` (arches), `calligraphy.svg` (name), `logo.svg`. They take the text colour.
+- Motifs: the pointed arch (`.door`), the square dot (`.nuqta`), and the home page arch scene (`views/site/_hero_art.php`), whose sky follows prayer times in Sadiqabad. The client rejected large black "الابلاغ" lettering in the hero; do not bring it back.
 - Type: Noto Nastaliq Urdu for Urdu, Alexandria for English and numbers. Nastaliq needs a line height near 2.
 - Material feel: elevation, ripple, bottom navigation and bottom sheet on phones.
 

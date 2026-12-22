@@ -337,7 +337,7 @@ function field_html(string $name, array $f, mixed $value, string $code = '', boo
     if ($type === 'rich') return "<div class=\"a-field wide\"><span>$label</span><div class=\"editor\" data-editor><textarea name=\"$name\" $dir hidden$dis>$v</textarea></div></div>";
     if (in_array($type, ['image', 'pdf', 'video'], true)) {
         $accept = implode(',', array_map(fn($x) => ".$x", array_keys(UPLOAD_TYPES[$type])));
-        return "<div class=\"a-field wide\"><span>$label</span><div class=\"uploader\" data-upload=\"$type\"><input type=\"hidden\" name=\"$name\" value=\"$v\"><div class=\"preview\"></div><label class=\"btn-a tonal\"><input type=\"file\" accept=\"$accept\" class=\"sr-only\"$dis>" . icon('plus', 'size-5') . t('فائل منتخب کریں', 'Choose a file') . '</label><button type="button" class="btn-a danger" data-clear hidden>' . t('ہٹائیں', 'Remove') . '</button><progress max="100" value="0" hidden></progress><em role="alert"></em></div></div>';
+        return "<div class=\"a-field wide\"><span>$label</span><div class=\"uploader\" data-upload=\"$type\"" . (!empty($opt['trim']) ? ' data-trim' : '') . "><input type=\"hidden\" name=\"$name\" value=\"$v\"><div class=\"preview\"></div><label class=\"btn-a tonal\"><input type=\"file\" accept=\"$accept\" class=\"sr-only\"$dis>" . icon('plus', 'size-5') . t('فائل منتخب کریں', 'Choose a file') . '</label><button type="button" class="btn-a danger" data-clear hidden>' . t('ہٹائیں', 'Remove') . '</button><progress max="100" value="0" hidden></progress><em role="alert"></em></div></div>';
     }
     $control = match ($type) {
         'textarea' => "<textarea class=\"a-input\" name=\"$name\" rows=\"4\" $dir$dis>$v</textarea>",

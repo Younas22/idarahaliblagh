@@ -48,8 +48,7 @@ $wa = 'https://wa.me/92' . ltrim(preg_replace('/\D/', '', setting('phone')), '0'
 <header class="appbar">
   <div class="mx-auto flex h-16 max-w-6xl items-center gap-2 px-4 lg:h-20 lg:px-5">
     <a href="<?= url() ?>" class="me-auto flex items-center gap-3" aria-label="<?= e($name) ?>">
-      <span class="w-9 text-accent lg:w-11"><?= svg('mark') ?></span>
-      <span class="w-28 text-primary lg:w-36"><?= svg('calligraphy') ?></span>
+      <?= logo_html('nav') ?>
     </a>
     <nav class="hidden items-center lg:flex" aria-label="<?= t('مرکزی مینیو', 'Main menu') ?>">
       <div class="has-pop relative">
@@ -72,7 +71,7 @@ $wa = 'https://wa.me/92' . ltrim(preg_replace('/\D/', '', setting('phone')), '0'
 <footer class="mt-20 bg-[#082f33] text-[#d7e7e6]">
   <div class="mx-auto grid max-w-6xl gap-10 px-5 py-12 md:grid-cols-[1.1fr_.8fr_1.3fr]">
     <div>
-      <span class="block w-56 text-[#e0ae78]"><?= svg('calligraphy') ?></span>
+      <div class="flex flex-wrap items-center gap-5"><?= logo_html('foot') ?></div>
       <p class="mt-4 text-lg font-semibold"><?= e(trs('tagline')) ?></p>
       <p class="mt-1 text-sm opacity-80"><?= t('سالِ قیام ۲۰۲۵', 'Established 2025') ?></p>
       <div class="mt-5 flex gap-2">

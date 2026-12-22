@@ -267,7 +267,7 @@ function store_upload(string $tmp, string $original, string $kind): array
 function shrink_image(string $tmp, string $dest, string $path): string
 {
     $info = getimagesize($tmp);
-    if (!$info || $info[0] * $info[1] > 60_000_000) throw new RuntimeException('Image is damaged or too large.');
+    if (!$info || $info[0] * $info[1] > 40_000_000) throw new RuntimeException(t('تصویر خراب ہے یا بہت بڑی ہے۔ چھوٹی تصویر اپ لوڈ کریں۔', 'The image is damaged or too large. Upload a smaller one.'));
     $img = @imagecreatefromstring((string) file_get_contents($tmp));
     if (!$img) throw new RuntimeException('Image could not be read.');
     if ($info[2] === IMAGETYPE_JPEG && function_exists('exif_read_data')) {

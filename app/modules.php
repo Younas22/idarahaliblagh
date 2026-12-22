@@ -131,7 +131,14 @@ function module_label(string $key): array
 /** Settings screen: group => fields. */
 function setting_groups(): array
 {
+    $logos = ['options' => ['ur' => ['اردو لوگو', 'Urdu logo'], 'en' => ['انگریزی لوگو', 'English logo'], 'both' => ['دونوں لوگو', 'Both logos'], 'auto' => ['زبان کے مطابق خود بدلے', 'Follow the page language']]];
     return [
+        ['لوگو', 'Logos', [
+            'logo_ur' => ['image', 'اردو لوگو', 'Urdu logo', ['trim' => true]],
+            'logo_en' => ['image', 'انگریزی لوگو', 'English logo', ['trim' => true]],
+            'logo_nav' => ['select', 'اوپر والے مینیو میں کون سا لوگو دکھائیں', 'Logo in the top menu', $logos],
+            'logo_foot' => ['select', 'فوٹر میں کون سا لوگو دکھائیں', 'Logo in the footer', $logos],
+        ]],
         ['رابطہ', 'Contact', [
             'phone' => ['text', 'فون / واٹس ایپ', 'Phone and WhatsApp', ['ltr' => true]],
             'email' => ['text', 'ای میل', 'Email', ['ltr' => true]],

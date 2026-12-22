@@ -25,6 +25,37 @@ async function upload(file, kind, onProgress) {
   return result;
 }
 
+/* Large pictures are made smaller here first; logos also lose the empty space around them. */
+async function prepare(file, trim) {
+  if (!/^image\/(png|jpeg|webp)$/.test(file.type)) return file;
+  const img = await createImageBitmap(file).catch(() => null);
+  if (!img) return file;
+  const scale = Math.min(1, 2000 / Math.max(img.width, img.height));
+  if (scale === 1 && !trim) return file;
+  const make = (w, h) => Object.assign(document.createElement('canvas'), { width: Math.max(1, Math.round(w)), height: Math.max(1, Math.round(h)) });
+  let canvas = make(img.width * scale, img.height * scale);
+  const ctx = canvas.getContext('2d', { willReadFrequently: trim });
+  ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+  if (trim) {
+    const { data, width, height } = ctx.getImageData(0, 0, canvas.width, canvas.height);
+    let [l, t, r, b] = [width, height, -1, -1];
+    for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
+      const p = (y * width + x) * 4;
+      if (data[p + 3] < 24 || (data[p] > 244 && data[p + 1] > 244 && data[p + 2] > 244)) continue;
+      if (x < l) l = x; if (x > r) r = x; if (y < t) t = y; if (y > b) b = y;
+    }
+    if (r > l && b > t) {
+      const cut = make(r - l + 1, b - t + 1);
+      cut.getContext('2d').drawImage(canvas, l, t, cut.width, cut.height, 0, 0, cut.width, cut.height);
+      canvas = cut;
+    }
+  }
+  const type = file.type === 'image/jpeg' ? 'image/jpeg' : 'image/png';
+  const blob = await new Promise((done) => { canvas.toBlob(done, type, 0.92); });
+  return blob ? new File([blob], file.name.replace(/\.\w+$/, type === 'image/jpeg' ? '.jpg' : '.png'), { type }) : file;
+}
+
 function uploader(box) {
   const file = $('[type="file"]', box);
   const hidden = $('[type="hidden"]', box);
@@ -50,7 +81,7 @@ function uploader(box) {
     const save = $$('button:not([type="button"])', box.closest('form') || box);
     save.forEach((b) => { b.disabled = true; });
     try {
-      const done = await upload(f, box.dataset.upload, (n) => { bar.value = n; });
+      const done = await upload(await prepare(f, box.dataset.trim !== undefined), box.dataset.upload, (n) => { bar.value = n; });
       if (hidden) { hidden.value = done.path; dirty = true; show(); }
       if (box.dataset.refresh !== undefined) visit('/admin/media', { push: false });
     } catch (err) { note.textContent = err.message; }
@@ -94,7 +125,7 @@ function editor(box) {
   const keep = () => { const s = getSelection(); range = s.rangeCount && area.contains(s.anchorNode) ? s.getRangeAt(0) : null; };
   const restore = () => { area.focus(); if (range) { getSelection().removeAllRanges(); getSelection().addRange(range); } };
   picker.addEventListener('change', async () => {
-    try { const f = await upload(picker.files[0], 'image'); restore(); document.execCommand('insertImage', false, f.path); sync(); }
+    try { const f = await upload(await prepare(picker.files[0], false), 'image'); restore(); document.execCommand('insertImage', false, f.path); sync(); }
     catch (err) { link.textContent = err.message; link.hidden = false; }
     picker.value = '';
   });

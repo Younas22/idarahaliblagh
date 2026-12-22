@@ -149,6 +149,26 @@ function manifest(): never
 
 /* ---------- Small view pieces ---------- */
 
+/** The logo for the top bar ('nav') or the footer ('foot'), as chosen in Settings. */
+function logo_html(string $place): string
+{
+    $pick = setting("logo_$place") ?: 'ur';
+    $langs = match ($pick) { 'both' => ['ur', 'en'], 'auto' => [lang()], default => [$pick] };
+    $nav = $place === 'nav';
+    $out = '';
+    foreach ($langs as $i => $l) {
+        $file = setting("logo_$l");
+        if ($file) { $out .= '<img src="' . e($file) . '" alt="" class="logo-img' . ($nav ? '' : ' logo-foot') . '">'; continue; }
+        $mark = '<span class="' . ($nav ? 'w-9 text-accent lg:w-11' : 'w-14 text-[#e0ae78]') . '">' . svg('mark') . '</span>';
+        // The arches appear once, even when both built-in logos are shown.
+        $hasMark = $i > 0 && !setting('logo_ur');
+        $out .= $l === 'ur'
+            ? ($nav ? $mark : '') . '<span class="' . ($nav ? 'w-28 text-primary lg:w-36' : 'w-56 text-[#e0ae78]') . '">' . svg('calligraphy') . '</span>'
+            : ($hasMark ? '' : $mark) . '<span dir="ltr" class="logo-text text-start ' . ($nav ? 'text-primary' : 'text-[#e0ae78] text-xl') . ($nav && count($langs) > 1 ? ' max-sm:!text-[.8rem]' : '') . '">Idarah<br>Al-Iblagh</span>';
+    }
+    return $out;
+}
+
 function cover(array $r, string $class = 'aspect-[16/10]'): string
 {
     $img = $r['cover'] ?? '';
