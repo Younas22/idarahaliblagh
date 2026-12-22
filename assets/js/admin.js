@@ -195,6 +195,16 @@ document.addEventListener('click', async (e) => {
     $$('[data-lang]', box).forEach((b) => b.setAttribute('aria-pressed', b === tab));
     $$('[data-pane]', box).forEach((p) => { p.hidden = p.dataset.pane !== tab.dataset.lang; });
   }
+  const shot = e.target.closest('[data-zoom]');
+  if (shot) {
+    const box = Object.assign(document.createElement('dialog'), { className: 'zoom' });
+    const img = Object.assign(document.createElement('img'), { src: $('img', shot).src, alt: $('img', shot).alt, className: shot.classList.contains('phone') ? 'phone' : '' });
+    const close = Object.assign(document.createElement('button'), { type: 'button', className: 'btn-a', textContent: say('بند کریں', 'Close') });
+    box.append(img, close);
+    box.addEventListener('click', () => box.close());
+    box.addEventListener('close', () => box.remove());
+    $('#app').append(box); box.showModal();
+  }
   if (e.target.closest('[data-drawer]')) $('#drawer').showModal();
   if (e.target.matches('#drawer')) e.target.close();
   const copy = e.target.closest('[data-copy]');

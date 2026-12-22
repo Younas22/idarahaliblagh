@@ -1,0 +1,1 @@
+<div class="a-tabs !mb-0"><button type="button" class="font-urdu" data-admin-lang="ur" aria-pressed="<?= lang() === 'ur' ? 'true' : 'false' ?>">اردو</button><button type="button" data-admin-lang="en" aria-pressed="<?= lang() === 'en' ? 'true' : 'false' ?>">English</button></div>

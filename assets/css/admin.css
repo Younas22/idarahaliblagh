@@ -5,7 +5,7 @@
 .a-input:lang(en) { font-family: "Alexandria", sans-serif; line-height: 1.6; }
 .num { font-family: "Alexandria", sans-serif; font-variant-numeric: tabular-nums; }
 
-.shell { display: grid; min-height: 100dvh; }
+.shell { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; min-height: 100dvh; }
 .sidebar { display: none; }
 .sidebar, .drawer { background: #082f33; color: #e3f0ef; }
 @media (min-width: 1024px) {
@@ -90,3 +90,23 @@
 ::view-transition-old(view) { animation: gone .12s both; } ::view-transition-new(view) { animation: drop .25s both; }
 @keyframes gone { to { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after, ::view-transition-old(*), ::view-transition-new(*) { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+
+/* Guide */
+.guide-btn { min-height: 2.5rem; padding-inline: 1rem; }
+.guide-btn.in-bar { margin-inline-end: .25rem; }
+.guide-btn.in-page { width: 100%; margin-bottom: 1rem; }
+@media (max-width: 639px) { .guide-btn.in-bar { display: none; } }
+@media (min-width: 640px) { .guide-btn.in-page { display: none; } }
+.guide-card { display: flex; gap: 1rem; padding: 1.1rem; transition: box-shadow .2s, translate .2s; }
+.guide-card:hover { translate: 0 -2px; box-shadow: inset 0 0 0 2px var(--primary); }
+.guide-shot { display: block; width: 100%; overflow: hidden; border: 1px solid var(--line); border-radius: 1rem; background: #f1f6f6; cursor: zoom-in; }
+.guide-shot img { width: 100%; height: auto; }
+.guide-shot.phone { max-width: 20rem; margin-inline: auto; }
+.guide-points { display: grid; gap: 1rem 2rem; margin-top: 1.5rem; }
+@media (min-width: 768px) { .guide-points { grid-template-columns: 1fr 1fr; } }
+.guide-points li { display: flex; align-items: flex-start; gap: .85rem; }
+.guide-num { display: inline-grid; place-items: center; flex: none; width: 1.75rem; height: 1.75rem; margin-top: .3rem; border-radius: 50%; background: #986128; color: #fff; font: 700 .85rem/1 "Alexandria", sans-serif; }
+.zoom { width: 100vw; max-width: none; height: 100dvh; max-height: none; padding: 0; overflow: auto; background: rgb(3 18 20 / .92); }
+.zoom img { display: block; width: max(100%, 62rem); max-width: 1800px; height: auto; margin: auto; cursor: zoom-out; }
+.zoom img.phone { width: min(100%, 30rem); }
+.zoom button { position: fixed; top: .75rem; inset-inline-end: .75rem; }

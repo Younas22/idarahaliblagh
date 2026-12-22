@@ -13,10 +13,13 @@ if (!$bare) {
 }
 $menu = function () use ($groups, $here) { ?>
   <a href="/admin" class="side"<?= $here === '' ? ' aria-current="page"' : '' ?>><?= icon('grid', 'size-5') . t('ڈیش بورڈ', 'Dashboard') ?></a>
+  <a href="/admin/guide" class="side"<?= $here === 'guide' ? ' aria-current="page"' : '' ?>><?= icon('help', 'size-5') . t('گائیڈ لائن', 'Guideline') ?></a>
   <?php foreach ($groups as $label => $links): if (!$links = array_filter($links)) continue; ?>
   <p class="px-4 pt-4 pb-1 text-sm text-white/60"><?= $label ?></p>
   <?php foreach ($links as [$to, $ic, $text]): ?><a href="/admin/<?= $to ?>" class="side"<?= $here === $to ? ' aria-current="page"' : '' ?>><?= icon($ic, 'size-5') . e($text) ?></a><?php endforeach; endforeach;
-}; ?>
+};
+// Opens the guide at the page the user is on. On phones it sits above the content.
+$guide = function (string $class) use ($here) { ?><a href="/admin/guide/<?= e($here === 'profile' ? 'login' : ($here ?: 'dashboard')) ?>" class="btn-a guide-btn <?= $class ?>"><?= icon('help', 'size-5') . t('گائیڈ لائن', 'Guideline') ?></a><?php }; ?>
 <!doctype html>
 <html lang="<?= lang() ?>" dir="<?= $ur ? 'rtl' : 'ltr' ?>" data-build="<?= $build ?>">
 <head>
@@ -38,6 +41,7 @@ $menu = function () use ($groups, $here) { ?>
   <header class="topbar">
     <button type="button" class="icon-btn lg:hidden" data-drawer aria-label="<?= t('مینیو', 'Menu') ?>"><?= icon('menu') ?></button>
     <h1 class="me-auto truncate text-lg font-bold lg:text-xl"><?= e($title) ?></h1>
+    <?php if ($here !== 'guide') $guide('in-bar') ?>
     <a href="/" target="_blank" class="icon-btn" aria-label="<?= t('ویب سائٹ دیکھیں', 'View website') ?>"><?= icon('eye', 'size-5') ?></a>
     <button type="button" class="icon-btn text-sm font-bold" data-admin-lang="<?= $ur ? 'en' : 'ur' ?>"><?= $ur ? 'EN' : 'اردو' ?></button>
     <button type="button" class="icon-btn" data-theme-toggle aria-label="<?= t('لائٹ یا ڈارک موڈ', 'Light or dark mode') ?>"><?= icon('moon', 'size-5 dark:hidden') . icon('sun', 'hidden size-5 dark:block') ?></button>
@@ -46,6 +50,7 @@ $menu = function () use ($groups, $here) { ?>
   </header>
   <main id="view" tabindex="-1" class="mx-auto max-w-6xl p-4 outline-none lg:p-7">
     <?php if ($f = flash()): ?><p role="<?= $f['type'] === 'ok' ? 'status' : 'alert' ?>" class="toast <?= $f['type'] === 'ok' ? 'bg-teal' : 'bg-bronze' ?>"><?= e($f['msg']) ?></p><?php endif ?>
+    <?php if ($here !== 'guide') $guide('tonal in-page') ?>
     <?= $content ?>
   </main>
 </div>

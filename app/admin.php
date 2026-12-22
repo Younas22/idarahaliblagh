@@ -41,6 +41,7 @@ function admin_dispatch(string $path): void
     if ($a === 'logout' && $post) { $_SESSION = []; session_destroy(); setcookie('idarah', '', 1, '/'); redirect('/admin/login'); }
     if ($a === 'profile') profile($post);
     if ($a === 'upload' && $post) upload_chunk();
+    if ($a === 'guide') { require ROOT . '/app/guide.php'; guide_page($b); }
     if ($a === 'media') media_page($post, $b, $c);
     if ($a === 'settings') { need_admin(); settings_page($post); }
     if ($a === 'users') { need_admin(); users_page($post, $b, $c); }

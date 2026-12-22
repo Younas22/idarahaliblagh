@@ -18,3 +18,7 @@ npm run watch
 php -S localhost:8000 dev-router.php
 ```
 Run `npm run build` before committing changes to templates.
+
+## Admin guide
+
+`/admin/guide` explains every admin page in Urdu and English. The wording is in `app/guide.php` and the pictures are in `assets/img/guide/`. After changing an admin screen, run the site locally with demo data and retake the pictures: `BASE=http://localhost:8000 EMAIL=... PASS=... node tools/guide-shots.js` (needs Playwright).

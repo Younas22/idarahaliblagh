@@ -6,7 +6,7 @@ DirectoryIndex index.php
   RewriteCond %{HTTP:X-Forwarded-Proto} !https
   RewriteCond %{HTTP_HOST} idarahaliblagh\.org$ [NC]
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
-  RewriteRule ^(app|views|storage|node_modules|\.git|\.claude|assets/src)(/|$) - [F,L]
+  RewriteRule ^(app|views|storage|node_modules|tools|\.git|\.claude|assets/src)(/|$) - [F,L]
   RewriteRule ^(config\.local\.php|package(-lock)?\.json|dev-router\.php|README\.md|\.gitignore|\.user\.ini)$ - [F,L]
   RewriteCond %{REQUEST_FILENAME} -f
   RewriteRule ^ - [L]

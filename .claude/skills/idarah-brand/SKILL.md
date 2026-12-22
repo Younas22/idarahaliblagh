@@ -36,3 +36,4 @@ Dignified, plain Urdu; clear English. Write "Idarah Al-Iblagh". Never attribute 
 - Escape output with `e()`. Editor HTML must pass `clean_html()`. Every POST form needs `csrf_field()`. Check `can(module, action)` in admin routes.
 - Never commit passwords. The server config is `idarah-config.php`, one level above `public_html`.
 - A Hostinger deploy empties `public_html`. Anything written at run time goes in `data_dir()` (`idarah-data/` above it), never in the project folder.
+- A new admin page, module or field also needs its text in `app/guide.php` and new pictures from `tools/guide-shots.js` (demo data only, never the live site).
