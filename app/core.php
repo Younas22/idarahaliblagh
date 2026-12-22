@@ -287,7 +287,7 @@ function serve_upload(string $path): never
     $tag = '"' . basename($path, ".$ext") . '"';
     header("Content-Type: $mime");
     header('X-Content-Type-Options: nosniff');
-    header('Cache-Control: public, max-age=31536000, immutable');
+    header('Cache-Control: public, max-age=31536000, s-maxage=3600, immutable');
     header("ETag: $tag");
     header('Accept-Ranges: bytes');
     if (($_SERVER['HTTP_IF_NONE_MATCH'] ?? '') === $tag) {
