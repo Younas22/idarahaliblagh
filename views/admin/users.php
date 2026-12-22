@@ -1,0 +1,4 @@
+<div class="mb-4 flex justify-end"><a class="btn-a" href="/admin/users/new"><?= icon('plus', 'size-5') . t('نیا صارف', 'New user') ?></a></div>
+<div class="panel !p-0"><?php foreach ($items as $u): ?><div class="rowline"><span class="grid size-11 shrink-0 place-items-center rounded-full bg-tint text-primary"><?= icon($u['type'] === 'admin' ? 'key' : 'user', 'size-5') ?></span>
+<a href="/admin/users/<?= $u['id'] ?>" class="min-w-0 flex-1"><strong class="block truncate"><?= e($u['name']) ?></strong><span class="block truncate text-sm text-muted" dir="ltr"><?= e($u['email']) ?></span></a>
+<span class="status <?= $u['active'] ? 'published' : 'draft' ?>"><?= !$u['active'] ? t('بند', 'Off') : ($u['type'] === 'admin' ? t('ایڈمن', 'Admin') : e($u['role_name'] ?? t('مینیجر', 'Manager'))) ?></span><?php if ($u['id'] !== user()['id']) echo delete_button("users/{$u['id']}") ?></div><?php endforeach ?></div>

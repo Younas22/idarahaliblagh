@@ -1,0 +1,46 @@
+@import "tailwindcss" source(none);
+@source "../../views";
+@source "../../app";
+@source "../js";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Alexandria", "Nastaliq", system-ui, sans-serif;
+  --font-urdu: "Nastaliq", "Alexandria", "Noto Nastaliq Urdu", serif;
+  --color-teal: #13767b;
+  --color-bronze: #986128;
+}
+/* These follow the light or dark theme set in the :root blocks below. */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-tint: var(--tint);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-primary: var(--primary);
+  --color-accent: var(--accent);
+}
+
+@layer base {
+  @font-face { font-family: "Alexandria"; src: url("../fonts/alexandria.woff2") format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0000-00FF, U+2000-206F, U+20A8, U+2122; }
+  @font-face { font-family: "Nastaliq"; src: url("../fonts/nastaliq.woff2") format("woff2"); font-weight: 400 700; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF; }
+
+  :root {
+    color-scheme: light;
+    --bg: #f1f6f6; --surface: #ffffff; --tint: #dfebeb; --ink: #0b2a2d; --muted: #466467;
+    --line: #cfdede; --primary: #13767b; --accent: #986128;
+  }
+  .dark {
+    color-scheme: dark;
+    --bg: #07191c; --surface: #0d2629; --tint: #143439; --ink: #e4f0ef; --muted: #9ab7b7;
+    --line: #1f4147; --primary: #56bdc1; --accent: #dca56c;
+  }
+  /* Nastaliq needs far more line height than Latin at every size. */
+  :root[lang="ur"] { --text-sm--line-height: 2; --text-base--line-height: 2.15; --text-lg--line-height: 2.05; --text-xl--line-height: 2; --text-2xl--line-height: 1.95; }
+  body { @apply bg-bg text-ink font-sans antialiased; }
+  [lang="ur"] body { font-family: var(--font-urdu); line-height: 2.15; }
+  [lang="ur"] :where(input, select, textarea, button) { font-family: var(--font-urdu); }
+  button, a, summary, label[for], select { cursor: pointer; }
+}

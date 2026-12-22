@@ -1,0 +1,7 @@
+<?php if (can('media', 'create')): ?><div class="panel mb-5"><div class="uploader" data-upload="any" data-refresh><div class="preview"></div><label class="btn-a"><input type="file" class="sr-only" accept=".jpg,.jpeg,.png,.webp,.gif,.mp4,.webm,.mov,.pdf"><?= icon('plus', 'size-5') . t('تصویر، ویڈیو یا پی ڈی ایف اپ لوڈ کریں', 'Upload an image, video or PDF') ?></label><progress max="100" value="0" hidden></progress><em role="alert"></em></div></div><?php endif ?>
+<div class="grid grid-cols-2 gap-4 md:grid-cols-4">
+<?php foreach ($items as $f): ?><div class="panel overflow-hidden !p-0"><a href="<?= e($f['path']) ?>" target="_blank" class="grid aspect-[4/3] place-items-center bg-tint text-primary"><?= $f['kind'] === 'image' ? '<img class="size-full object-cover" loading="lazy" alt="" src="' . e($f['path']) . '">' : icon($f['kind'] === 'video' ? 'play' : 'file', 'size-10') ?></a>
+  <div class="flex items-center gap-1 p-2"><span class="min-w-0 flex-1 truncate text-sm" dir="auto"><?= e($f['name']) ?></span><button type="button" class="icon-btn" data-copy="<?= e($f['path']) ?>" aria-label="<?= t('لنک کاپی کریں', 'Copy link') ?>"><?= icon('file', 'size-5') ?></button><?php if (can('media', 'delete')) echo delete_button("media/{$f['id']}") ?></div></div><?php endforeach ?>
+</div>
+<?php if (!$items): ?><p class="p-10 text-center text-muted"><?= t('ابھی کوئی فائل نہیں۔', 'No files yet.') ?></p><?php endif ?>
+<?= pager('media', $n, $more) ?>

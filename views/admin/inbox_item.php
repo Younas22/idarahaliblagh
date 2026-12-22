@@ -1,0 +1,9 @@
+<?php $labels = ['name' => t('نام', 'Name'), 'father' => t('والد کا نام', 'Father’s name'), 'birth_date' => t('تاریخِ پیدائش', 'Date of birth'), 'department' => t('شعبہ', 'Department'), 'education' => t('سابقہ تعلیم', 'Previous education'), 'phone' => t('فون', 'Phone'), 'email' => t('ای میل', 'Email'), 'address' => t('پتہ', 'Address'), 'note' => t('اضافی بات', 'Note'), 'body' => t('پیغام', 'Message'), 'created_at' => t('موصول ہونے کی تاریخ', 'Received')]; $wa = ltrim(preg_replace('/\D/', '', $item['phone'] ?? ''), '0'); ?>
+<div class="panel">
+  <dl><?php foreach ($labels as $k => $label): if (empty($item[$k])) continue; ?><div class="grid gap-1 border-b border-line py-3 sm:grid-cols-[12rem_1fr]"><dt class="text-muted"><?= $label ?></dt><dd class="font-medium" dir="auto"><?= nl2br(e(in_array($k, ['created_at', 'birth_date']) ? fdate($item[$k]) : $item[$k])) ?></dd></div><?php endforeach ?></dl>
+  <div class="mt-5 flex flex-wrap items-center gap-3">
+    <?php if ($item['phone']): ?><a class="btn-a tonal" href="tel:<?= e($item['phone']) ?>"><?= icon('phone', 'size-5') . t('فون', 'Call') ?></a><a class="btn-a tonal" target="_blank" rel="noopener" href="https://wa.me/<?= str_starts_with($wa, '92') ? $wa : '92' . $wa ?>"><?= icon('whatsapp', 'size-5') . t('واٹس ایپ', 'WhatsApp') ?></a><?php endif ?>
+    <?php if (can($key, 'edit')): ?><form method="post" action="/admin/<?= $key ?>/<?= $item['id'] ?>" class="flex gap-2 sm:ms-auto"><?= csrf_field() ?><select class="a-input" name="status" aria-label="<?= t('حالت', 'Status') ?>"><?php foreach (statuses() as $s => $label): ?><option value="<?= $s ?>"<?= $s === $item['status'] ? ' selected' : '' ?>><?= $label ?></option><?php endforeach ?></select><button class="btn-a"><?= t('محفوظ کریں', 'Save') ?></button></form><?php endif ?>
+    <?php if (can($key, 'delete')) echo delete_button("$key/{$item['id']}") ?>
+  </div>
+</div>
