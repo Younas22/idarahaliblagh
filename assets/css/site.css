@@ -75,18 +75,22 @@ a:hover > .arrow { translate: .3rem; }
 .searchbtn { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: .7rem; background: #18757e; color: #fff; transition: background .2s; }
 .searchbtn:hover { background: #126068; }
 
+/* These panels still scroll when a screen is too short, but without a scrollbar line at the side. */
+.menu-pop, .sheet { overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: none; }
+.menu-pop::-webkit-scrollbar, .sheet::-webkit-scrollbar { display: none; }
+
 /* Drop-down panels unfold from the bar, then their links slide in one after another. */
 .has-pop { position: relative; display: flex; align-items: center; height: 100%; }
-.menu-pop { position: absolute; top: calc(50% + 1.45rem); inset-inline-start: 0; z-index: 50; width: 17rem; max-height: calc(100dvh - 8rem); overflow-y: auto; background: #125b63; color: #fff; box-shadow: 0 1.2rem 2.5rem rgb(3 30 34 / .35); visibility: hidden; opacity: 0; clip-path: inset(0 0 100% 0); transition: clip-path .4s cubic-bezier(.2, .8, .2, 1), opacity .2s, visibility .4s; }
+.menu-pop { position: absolute; top: calc(50% + 1.45rem); inset-inline-start: 0; z-index: 50; width: 17rem; max-height: calc(100dvh - 8rem); background: #125b63; color: #fff; box-shadow: 0 1.2rem 2.5rem rgb(3 30 34 / .35); visibility: hidden; opacity: 0; clip-path: inset(0 0 100% 0); transition: clip-path .4s cubic-bezier(.2, .8, .2, 1), opacity .2s, visibility .4s; }
 .menu-pop.wide { display: grid; grid-template-columns: 1fr 1fr; width: 36rem; }
 .menu-pop.wide > div + div { border-inline-start: 1px solid rgb(255 255 255 / .14); }
 #pop-courses, .menu-pop.end { inset-inline-start: 50%; translate: -50% 0; }
 [dir="rtl"] :is(#pop-courses, .menu-pop.end) { translate: 50% 0; }
 .has-pop:hover .menu-pop, .has-pop.open .menu-pop { visibility: visible; opacity: 1; clip-path: inset(0 -3rem -4rem -3rem); }
 .menu-pop a { position: relative; display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .55rem 1.1rem; border-bottom: 1px solid rgb(255 255 255 / .14); opacity: 0; transform: translateY(-.6rem); transition: background .2s, padding .25s, opacity .35s, transform .35s; }
-.menu-pop a::after { content: ""; position: absolute; inset-inline: 0; bottom: -1px; height: 2px; background: #d8bd8a; scale: 0 1; transition: scale .35s; transform-origin: right; }
+.menu-pop a::after { content: ""; position: absolute; inset-inline: 0; bottom: 0; height: 2px; background: #d8bd8a; scale: 0 1; transition: scale .35s; transform-origin: right; }
 [dir="ltr"] .menu-pop a::after { transform-origin: left; }
-.menu-pop a:is(:hover, :focus-visible) { background: #18757e; padding-inline-start: 1.5rem; }
+.menu-pop a:is(:hover, :focus-visible) { background: #18757e; padding-inline: 1.5rem .7rem; }
 .menu-pop a:is(:hover, :focus-visible)::after { scale: 1; }
 .menu-pop a:focus-visible { outline-offset: -3px; }
 .has-pop:is(:hover, .open) .menu-pop a { opacity: 1; transform: none; }
@@ -109,7 +113,7 @@ a:hover > .arrow { translate: .3rem; }
 .tab[aria-current] .pill { background: var(--tint); }
 @media (max-width: 1023px) { body { padding-bottom: calc(4.8rem + env(safe-area-inset-bottom)); } }
 
-.sheet { position: fixed; inset: auto 0 0; z-index: 60; width: 100%; max-width: 40rem; max-height: 88dvh; margin: 0 auto; padding: .75rem 1.25rem calc(1.5rem + env(safe-area-inset-bottom)); overflow-y: auto; border: 0; border-radius: 1.75rem 1.75rem 0 0; background: var(--surface); color: var(--ink); translate: 0 100%; transition: translate .35s cubic-bezier(.2, .8, .2, 1), overlay .35s allow-discrete, display .35s allow-discrete; }
+.sheet { position: fixed; inset: auto 0 0; z-index: 60; width: 100%; max-width: 40rem; max-height: 88dvh; margin: 0 auto; padding: .75rem 1.25rem calc(1.5rem + env(safe-area-inset-bottom)); border: 0; border-radius: 1.75rem 1.75rem 0 0; background: var(--surface); color: var(--ink); translate: 0 100%; transition: translate .35s cubic-bezier(.2, .8, .2, 1), overlay .35s allow-discrete, display .35s allow-discrete; }
 .sheet[open] { translate: 0 0; }
 @starting-style { .sheet[open] { translate: 0 100%; } }
 .sheet::backdrop { background: rgb(3 18 20 / .55); }
