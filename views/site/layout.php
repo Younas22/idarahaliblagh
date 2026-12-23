@@ -97,13 +97,15 @@ $wa = 'https://wa.me/92' . ltrim(preg_replace('/\D/', '', setting('phone')), '0'
 <main id="view" tabindex="-1" class="min-h-[60vh] outline-none"><?= $content ?></main>
 
 <footer class="mt-20 bg-[#082f33] text-[#d7e7e6]">
-  <div class="mx-auto grid max-w-6xl gap-10 px-5 py-12 md:grid-cols-[1.1fr_.8fr_1.3fr]">
-    <div>
+  <div class="mx-auto grid max-w-6xl grid-cols-2 gap-x-6 gap-y-9 px-5 py-12 md:grid-cols-[1.1fr_.8fr_1.3fr] md:gap-10">
+    <div class="col-span-2 grid grid-cols-2 items-center gap-x-6 md:col-span-1 md:block">
       <div class="flex flex-wrap items-center gap-5"><?= logo_html('foot') ?></div>
-      <p class="mt-4 text-lg font-semibold"><?= e(trs('tagline')) ?></p>
+      <div>
+      <p class="text-lg md:mt-4 font-semibold"><?= e(trs('tagline')) ?></p>
       <p class="mt-1 text-sm opacity-80"><?= t('سالِ قیام ۲۰۲۵', 'Established 2025') ?></p>
-      <div class="mt-5 flex gap-2">
+      <div class="footsocial">
         <?php foreach ($social as $s => $link): ?><a href="<?= e($link) ?>" target="_blank" rel="noopener" class="icon-btn bg-white/10" aria-label="<?= ucfirst($s) ?>"><?= icon($s, 'size-5') ?></a><?php endforeach ?>
+      </div>
       </div>
     </div>
     <nav class="grid content-start gap-1" aria-label="<?= t('ادارہ', 'About') ?>">
@@ -111,11 +113,13 @@ $wa = 'https://wa.me/92' . ltrim(preg_replace('/\D/', '', setting('phone')), '0'
       <a class="hover:text-white hover:underline" href="<?= url('library') ?>"><?= t('کتب خانہ', 'Library') ?></a>
       <a class="hover:text-white hover:underline" href="<?= url('support') ?>"><?= t('ادارے کے معاون بنیں', 'Support the Idarah') ?></a>
     </nav>
-    <address class="grid content-start gap-3 not-italic">
-      <span class="flex items-start gap-3"><span class="mt-1.5"><?= icon('pin', 'size-5') ?></span><?= e(trs('address')) ?></span>
-      <a class="flex items-center gap-3" href="tel:<?= e(setting('phone')) ?>"><?= icon('phone', 'size-5') ?><bdi class="num" dir="ltr"><?= e(setting('phone')) ?></bdi></a>
-      <a class="flex items-start gap-3 text-sm" href="mailto:<?= e(setting('email')) ?>"><?= icon('mail', 'size-5') ?><bdi class="latin wrap-anywhere"><?= e(setting('email')) ?></bdi></a>
+    <address class="grid min-w-0 content-start gap-2 md:gap-3 not-italic">
+      <span class="flex items-start gap-2 md:gap-3"><span class="mt-1.5"><?= icon('pin', 'size-5') ?></span><?= e(trs('address')) ?></span>
+      <a class="flex items-center gap-2 md:gap-3" href="tel:<?= e(setting('phone')) ?>"><?= icon('phone', 'size-5') ?><bdi class="num max-md:text-sm" dir="ltr"><?= e(setting('phone')) ?></bdi></a>
+      <a class="flex items-start gap-3 text-sm max-md:hidden" href="mailto:<?= e(setting('email')) ?>"><?= icon('mail', 'size-5') ?><bdi class="latin wrap-anywhere"><?= e(setting('email')) ?></bdi></a>
     </address>
+    <?php /* On phones the address is too long for half the width, so it gets the full row. */ ?>
+    <a class="col-span-2 flex items-center justify-center gap-2 text-sm md:hidden" href="mailto:<?= e(setting('email')) ?>"><?= icon('mail', 'size-5') ?><bdi class="latin wrap-anywhere"><?= e(setting('email')) ?></bdi></a>
   </div>
   <p class="border-t border-white/10 px-5 py-4 text-center text-sm opacity-80"><?= t('جملہ حقوق محفوظ ہیں', 'All rights reserved') ?> <span class="num">© <?= date('Y') ?></span> <?= e($name) ?></p>
 </footer>

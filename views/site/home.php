@@ -17,7 +17,7 @@ $glyphs = ['book', 'pen', 'cap', 'arch'];
       <h1 class="calli w-[min(100%,19rem)] lg:w-[26rem]"><?= svg('calligraphy') ?></h1>
       <p class="title-lg enter mt-4 font-bold"><?= e(trs('tagline')) ?></p>
       <p class="enter mt-2 max-w-lg text-white/90 lg:text-lg" style="--i:1"><?= e(trs('hero')) ?></p>
-      <div class="enter mt-6 flex flex-wrap gap-3" style="--i:2">
+      <div class="hero-actions enter mt-6" style="--i:2">
         <a href="<?= url('admissions') ?>" class="btn btn-bronze"><?= t('داخلہ لیں', 'Apply for admission') ?></a>
         <a href="<?= url('page/about') ?>" class="btn btn-glass"><?= t('ادارے کا تعارف', 'About the Idarah') ?></a>
       </div>
@@ -115,7 +115,7 @@ $glyphs = ['book', 'pen', 'cap', 'arch'];
   <div class="mx-auto grid max-w-6xl items-center gap-10 px-5 md:grid-cols-[auto_1fr] lg:gap-20">
     <div class="reveal mx-auto w-56 lg:w-72"><?= view('site/_issue', ['issue' => $issue]) ?></div>
     <div class="reveal" style="--i:1">
-      <h2 class="plaque"><?= t('سہ ماہی «عرفان»', 'Irfan, our quarterly') ?></h2>
+      <h2 class="plaque"><?= t('سہ ماہی عرفان', 'Irfan, our quarterly') ?></h2>
       <p class="mt-5 max-w-xl text-lg text-muted"><?= t('تحقیقی اور تعلیمی مضامین کا رسالہ، جو اہلِ علم اور عام قارئین دونوں کی رہنمائی کرتا ہے۔', 'A journal of research and educational articles, for scholars and general readers alike.') ?></p>
       <a href="<?= url('magazine') ?>" class="btn btn-primary mt-6"><?= t('شمارے دیکھیں', 'Browse issues') ?></a>
     </div>

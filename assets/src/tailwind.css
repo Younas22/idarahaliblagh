@@ -25,7 +25,7 @@
 
 @layer base {
   @font-face { font-family: "Alexandria"; src: url("../fonts/alexandria.woff2") format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0000-00FF, U+2000-206F, U+20A8, U+2122; }
-  @font-face { font-family: "Mehr"; src: url("../fonts/mehr.woff2") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0020, U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF; }
+  @font-face { font-family: "Mehr"; src: url("../fonts/mehr.woff2") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0020-0022, U+0027-0029, U+002C-002F, U+003A-003B, U+003F, U+2018-2019, U+201C-201D, U+2026, U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF; }
 
   :root {
     color-scheme: light;
@@ -42,6 +42,8 @@
     --text-sm: 1rem; --text-sm--line-height: 1.65; --text-base: 1.125rem; --text-base--line-height: 1.7; --text-lg: 1.25rem; --text-lg--line-height: 1.7;
     --text-xl: 1.5rem; --text-xl--line-height: 1.65; --text-2xl: 1.75rem; --text-2xl--line-height: 1.6;
   }
+  /* Mehr has one weight. Without this the browser thickens bold Urdu itself, and it stops looking like Mehr. */
+  :root { font-synthesis: none; }
   body { @apply bg-bg text-ink font-sans antialiased; }
   [lang="ur"] body { font-family: var(--font-urdu); font-size: 1.125rem; line-height: 1.7; word-spacing: .1em; }
   [lang="ur"] :where(input, select, textarea, button) { font-family: var(--font-urdu); word-spacing: inherit; }
