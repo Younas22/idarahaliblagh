@@ -154,6 +154,7 @@ function setting_groups(): array
             'tagline' => ['text', 'نعرہ', 'Tagline', ['tr' => true]],
             'hero' => ['textarea', 'تعارفی جملہ', 'Opening line', ['tr' => true]],
             'admissions_open' => ['bool', 'آن لائن داخلہ فارم کھلا رکھیں', 'Accept online admission forms'],
+            'show_fees' => ['bool', 'ویب سائٹ پر فیس دکھائیں', 'Show fees on the website'],
             'features' => ['textarea', 'نمایاں خصوصیات', 'Distinctive features', ['tr' => true]],
         ]],
         ['مہتمم', 'Director', [

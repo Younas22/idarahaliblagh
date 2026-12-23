@@ -80,7 +80,7 @@ $glyphs = ['book', 'pen', 'cap', 'arch'];
 <?php if ($rules): ?>
 <section class="on-dark bg-[#0b3f45] py-16 text-white lg:py-24">
   <div class="mx-auto max-w-6xl px-5">
-    <div class="reveal mb-7 flex flex-wrap items-center justify-between gap-4"><h2 class="title-lg"><?= t('داخلہ: شرائط، کاغذات اور فیس', 'Admission: conditions, documents and fees') ?></h2><a class="btn btn-bronze" href="<?= url('admissions') ?>"><?= t('آن لائن درخواست', 'Apply online') ?></a></div>
+    <div class="reveal mb-7 flex flex-wrap items-center justify-between gap-4"><h2 class="title-lg"><?= setting('show_fees') === '1' ? t('داخلہ: شرائط، کاغذات اور فیس', 'Admission: conditions, documents and fees') : t('داخلہ: شرائط اور کاغذات', 'Admission: conditions and documents') ?></h2><a class="btn btn-bronze" href="<?= url('admissions') ?>"><?= t('آن لائن درخواست', 'Apply online') ?></a></div>
     <div class="reveal"><?= view('site/_rules', ['rules' => $rules, 'onDark' => true]) ?></div>
   </div>
 </section>

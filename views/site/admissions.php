@@ -1,5 +1,5 @@
 <?php $rules = published('admission_rules'); $faqs = published('faqs'); $open = setting('admissions_open') === '1'; ?>
-<?= page_head(t('داخلہ: اہلیت، کاغذات اور فیس', 'Admission: eligibility, documents and fees')) ?>
+<?= page_head(setting('show_fees') === '1' ? t('داخلہ: اہلیت، کاغذات اور فیس', 'Admission: eligibility, documents and fees') : t('داخلہ: اہلیت اور کاغذات', 'Admission: eligibility and documents')) ?>
 <div class="mx-auto max-w-6xl px-5">
   <?= notice_bar() ?>
   <div class="card p-5 lg:p-9"><?= view('site/_rules', ['rules' => $rules]) ?></div>
