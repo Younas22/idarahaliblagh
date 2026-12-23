@@ -1,6 +1,4 @@
 <?php
-$h = (int) date('G');
-$phase = $h < 5 || $h >= 19 ? 'isha' : ($h < 7 ? 'fajr' : ($h < 16 ? 'day' : ($h < 17 ? 'asr' : 'maghrib')));
 $departments = published('departments', '', [], 8);
 $courses = published('courses');
 $rules = published('admission_rules');
@@ -10,12 +8,13 @@ $issue = published('magazines', '', [], 1)[0] ?? null;
 $notices = published('notices', '', [], 4);
 $about = published('pages', "AND slug='about'", [], 1)[0] ?? null;
 $prayers = ['fajr' => t('فجر', 'Fajr'), 'dhuhr' => t('ظہر', 'Dhuhr'), 'asr' => t('عصر', 'Asr'), 'maghrib' => t('مغرب', 'Maghrib'), 'isha' => t('عشاء', 'Isha')];
+$columnists = published('columnists');
 $glyphs = ['book', 'pen', 'cap', 'arch'];
 ?>
-<section class="sky" data-sky="<?= $phase ?>">
-  <div class="relative z-10 mx-auto grid max-w-6xl items-end gap-4 px-5 pt-9 lg:min-h-[37rem] lg:grid-cols-[1.05fr_1fr] lg:gap-12 lg:pt-9 lg:pb-7">
-    <div class="self-center lg:pb-16">
-      <h1 class="calli w-[min(100%,19rem)] lg:w-[29rem]"><?= svg('calligraphy') ?></h1>
+<section class="hero">
+  <div class="relative z-10 mx-auto grid max-w-6xl items-center gap-9 px-5 pt-9 pb-8 lg:min-h-[35rem] lg:grid-cols-[1fr_1.2fr] lg:gap-14 lg:pt-10 lg:pb-16">
+    <div>
+      <h1 class="calli w-[min(100%,19rem)] lg:w-[26rem]"><?= svg('calligraphy') ?></h1>
       <p class="title-lg enter mt-4 font-bold"><?= e(trs('tagline')) ?></p>
       <p class="enter mt-2 max-w-lg text-white/90 lg:text-lg" style="--i:1"><?= e(trs('hero')) ?></p>
       <div class="enter mt-6 flex flex-wrap gap-3" style="--i:2">
@@ -23,7 +22,10 @@ $glyphs = ['book', 'pen', 'cap', 'arch'];
         <a href="<?= url('page/about') ?>" class="btn btn-glass"><?= t('ادارے کا تعارف', 'About the Idarah') ?></a>
       </div>
     </div>
-    <div class="mx-auto w-[min(74%,17rem)] lg:w-full lg:max-w-[29rem]"><?= view('site/_hero_art') ?></div>
+    <div class="domes" aria-hidden="true">
+      <?php foreach ([1, 2, 3] as $n): ?><span class="dome" style="--i:<?= $n ?>"><span class="frame"><span class="glass"><img src="<?= asset("img/domes/$n-arch.webp") ?>" alt="" width="660" height="880" fetchpriority="high"></span></span></span><?php endforeach ?>
+      <i class="ledge"></i>
+    </div>
   </div>
 </section>
 
@@ -47,7 +49,8 @@ $glyphs = ['book', 'pen', 'cap', 'arch'];
 <?php if ($about): ?>
 <section class="mx-auto max-w-6xl px-5 py-16 lg:py-24">
   <div class="reveal grid gap-6 lg:grid-cols-[1fr_1.7fr] lg:gap-14">
-    <h2 class="title-lg"><?= t('نسلِ نو کے دلوں تک دین کی ابدی تعلیمات', 'The timeless teachings of Islam, for the rising generation') ?></h2>
+    <div><h2 class="plaque"><?= e(tr($about, 'title')) ?></h2>
+      <p class="sub mt-6"><?= t('نسلِ نو کے دلوں تک دین کی ابدی تعلیمات', 'The timeless teachings of Islam, for the rising generation') ?></p></div>
     <div>
       <p class="text-lg lg:text-xl <?= lang() === 'en' ? 'leading-relaxed' : '' ?>"><?= e(excerpt(tr($about, 'body'), 330)) ?></p>
       <a href="<?= url('page/about') ?>" class="mt-5 inline-flex items-center gap-2 font-semibold text-primary"><?= t('مکمل تعارف پڑھیں', 'Read the full introduction') . icon('arrow', 'arrow size-5') ?></a>
@@ -73,14 +76,14 @@ $glyphs = ['book', 'pen', 'cap', 'arch'];
 </section>
 
 <section class="mx-auto max-w-6xl px-5 py-16 lg:py-24">
-  <?= heading(t('چالیس دن سے چھ سال تک', 'From forty days to six years'), 'courses', t('تمام کورسز', 'All courses')) ?>
+  <?= heading(t('کورسز', 'Courses'), 'courses', t('تمام کورسز', 'All courses'), t('چالیس دن سے چھ سال تک', 'From forty days to six years')) ?>
   <?= view('site/_courses', ['items' => $courses]) ?>
 </section>
 
 <?php if ($rules): ?>
 <section class="on-dark bg-[#0b3f45] py-16 text-white lg:py-24">
   <div class="mx-auto max-w-6xl px-5">
-    <div class="reveal mb-7 flex flex-wrap items-center justify-between gap-4"><h2 class="title-lg"><?= setting('show_fees') === '1' ? t('داخلہ: شرائط، کاغذات اور فیس', 'Admission: conditions, documents and fees') : t('داخلہ: شرائط اور کاغذات', 'Admission: conditions and documents') ?></h2><a class="btn btn-bronze" href="<?= url('admissions') ?>"><?= t('آن لائن درخواست', 'Apply online') ?></a></div>
+    <div class="reveal mb-7 flex flex-wrap items-center justify-between gap-4"><h2 class="plaque bronze"><?= setting('show_fees') === '1' ? t('داخلہ: شرائط، کاغذات اور فیس', 'Admission: conditions, documents and fees') : t('داخلہ: شرائط اور کاغذات', 'Admission: conditions and documents') ?></h2><a class="btn btn-bronze" href="<?= url('admissions') ?>"><?= t('آن لائن درخواست', 'Apply online') ?></a></div>
     <div class="reveal"><?= view('site/_rules', ['rules' => $rules, 'onDark' => true]) ?></div>
   </div>
 </section>
@@ -88,6 +91,7 @@ $glyphs = ['book', 'pen', 'cap', 'arch'];
 
 <section class="mx-auto max-w-4xl px-5 py-16 text-center lg:py-28">
   <figure class="reveal">
+    <h2 class="plaque mb-8"><?= t('پیغامِ مہتمم', 'From the director') ?></h2>
     <?php if (setting('director_photo')): ?><img src="<?= e(setting('director_photo')) ?>" alt="" class="mx-auto mb-6 size-28 rounded-full object-cover"><?php endif ?>
     <blockquote class="title-xl font-bold text-primary"><?= e(trs('director_quote')) ?></blockquote>
     <figcaption class="mt-5"><strong class="text-lg"><?= e(trs('director')) ?></strong><span class="block text-muted"><?= t('مہتمم', 'Director (Muhtamim)') ?></span></figcaption>
@@ -111,8 +115,8 @@ $glyphs = ['book', 'pen', 'cap', 'arch'];
   <div class="mx-auto grid max-w-6xl items-center gap-10 px-5 md:grid-cols-[auto_1fr] lg:gap-20">
     <div class="reveal mx-auto w-56 lg:w-72"><?= view('site/_issue', ['issue' => $issue]) ?></div>
     <div class="reveal" style="--i:1">
-      <h2 class="title-lg"><?= t('سہ ماہی «عرفان»', 'Irfan, our quarterly') ?></h2>
-      <p class="mt-3 max-w-xl text-lg text-muted"><?= t('تحقیقی اور تعلیمی مضامین کا رسالہ، جو اہلِ علم اور عام قارئین دونوں کی رہنمائی کرتا ہے۔', 'A journal of research and educational articles, for scholars and general readers alike.') ?></p>
+      <h2 class="plaque"><?= t('سہ ماہی «عرفان»', 'Irfan, our quarterly') ?></h2>
+      <p class="mt-5 max-w-xl text-lg text-muted"><?= t('تحقیقی اور تعلیمی مضامین کا رسالہ، جو اہلِ علم اور عام قارئین دونوں کی رہنمائی کرتا ہے۔', 'A journal of research and educational articles, for scholars and general readers alike.') ?></p>
       <a href="<?= url('magazine') ?>" class="btn btn-primary mt-6"><?= t('شمارے دیکھیں', 'Browse issues') ?></a>
     </div>
   </div>
@@ -122,5 +126,12 @@ $glyphs = ['book', 'pen', 'cap', 'arch'];
 <section class="mx-auto max-w-6xl px-5 pt-16 lg:pt-24">
   <?= heading(t('تازہ مضامین', 'Latest articles'), 'blog') ?>
   <?= view('site/_posts', ['items' => $posts]) ?>
+</section>
+<?php endif ?>
+
+<?php if ($columnists): ?>
+<section class="mx-auto max-w-6xl px-5 pt-16 lg:pt-24">
+  <?= heading(t('کالم نگار', 'Columnists'), 'columnists') ?>
+  <?= view('site/_columnists', ['items' => $columnists]) ?>
 </section>
 <?php endif ?>

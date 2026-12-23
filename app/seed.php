@@ -105,6 +105,8 @@ function seed(): void
     insert('notices', ['title_ur' => 'درسِ نظامی کے داخلے یکم شوال تا ۱۵ ذیقعدہ', 'title_en' => 'Dars-e-Nizami admissions: 1 Shawwal to 15 Dhu al-Qa’dah', 'body_ur' => $p('تحریری امتحان اور زبانی انٹرویو کے ذریعے داخلہ ہوگا۔'), 'body_en' => $p('Admission is by written test and oral interview.'), 'pinned' => 1, 'published_at' => $today]);
     insert('notices', ['title_ur' => 'حفظ و ناظرہ میں داخلے شوال کے آغاز سے', 'title_en' => 'Hifz and Nazra admissions from the beginning of Shawwal', 'body_ur' => $p('ضرورت کے مطابق سال بھر بھی داخلہ ممکن ہے۔'), 'body_en' => $p('Admission is also possible through the year as required.'), 'published_at' => $today]);
 
+    seed_columnists();
+
     /* ---- Blog ---- */
     foreach ([
         ['hifz-admission-guide', 'حفظ میں داخلہ: والدین کے لیے رہنمائی', 'Hifz admission: a guide for parents', 'داخلہ', 'Admissions', 'عمر، شرائط، کاغذات اور گھر پر دہرائی: داخلے سے پہلے کیا جاننا ضروری ہے۔', 'Age, conditions, documents and revision at home: what to know before applying.',

@@ -10,8 +10,12 @@ $desc = $desc ?? trs('hero');
 $cur = fn(string ...$p) => in_array(explode('/', $here)[0], $p, true) ? ' aria-current="page"' : '';
 $menuPages = published('pages', 'AND in_menu=1');
 $build = substr(md5(filemtime(ROOT . '/assets/css/tailwind.css') . filemtime(ROOT . '/assets/css/site.css') . filemtime(ROOT . '/assets/js/site.js') . filemtime(ROOT . '/assets/js/router.js')), 0, 8);
-$nav = [['courses', t('کورسز', 'Courses')], ['admissions', t('داخلہ', 'Admissions')], ['magazine', t('عرفان', 'Irfan')], ['blog', t('بلاگ', 'Blog')], ['videos', t('ویڈیوز', 'Videos')], ['contact', t('رابطہ', 'Contact')]];
-$all = [['departments', 'arch', t('شعبہ جات', 'Departments')], ['courses', 'cap', t('کورسز', 'Courses')], ['admissions', 'check', t('داخلہ', 'Admissions')], ['magazine', 'book', t('عرفان', 'Irfan')], ['blog', 'pen', t('بلاگ', 'Blog')], ['videos', 'play', t('ویڈیوز', 'Videos')], ['library', 'books', t('کتب خانہ', 'Library')], ['gallery', 'image', t('گیلری', 'Gallery')], ['notices', 'bell', t('اعلانات', 'Notices')], ['support', 'heart', t('تعاون', 'Support')], ['contact', 'phone', t('رابطہ', 'Contact')], ['search', 'search', t('تلاش', 'Search')]];
+$courses = published('courses');
+$latest = published('posts', '', [], 3);
+$groups = array_filter([t('باقاعدہ شعبے', 'Regular programmes') => array_filter($courses, fn($c) => $c['kind'] !== 'short'), t('مختصر اور علمی کورسز', 'Short and scholarly courses') => array_filter($courses, fn($c) => $c['kind'] === 'short')]);
+$publish = [['magazine', 'book', t('عرفان', 'Irfan'), t('سہ ماہی رسالہ', 'The quarterly journal')], ['blog', 'pen', t('بلاگ', 'Blog'), t('مضامین اور خبریں', 'Articles and news')], ['videos', 'play', t('ویڈیوز', 'Videos'), t('بیانات اور دروس', 'Lectures and lessons')], ['columnists', 'feather', t('کالم نگار', 'Columnists'), t('ہمارے لکھنے والے', 'The people who write for us')]];
+$pop = fn(string $id, string $label, string $current) => '<button type="button" class="navlink" aria-expanded="false" aria-controls="' . $id . '"' . $current . '>' . $label . icon('chevron', 'chev size-4') . '</button>';
+$all = [['departments', 'arch', t('شعبہ جات', 'Departments')], ['courses', 'cap', t('کورسز', 'Courses')], ['admissions', 'check', t('داخلہ', 'Admissions')], ['magazine', 'book', t('عرفان', 'Irfan')], ['blog', 'pen', t('بلاگ', 'Blog')], ['videos', 'play', t('ویڈیوز', 'Videos')], ['columnists', 'feather', t('کالم نگار', 'Columnists')], ['library', 'books', t('کتب خانہ', 'Library')], ['gallery', 'image', t('گیلری', 'Gallery')], ['notices', 'bell', t('اعلانات', 'Notices')], ['support', 'heart', t('تعاون', 'Support')], ['contact', 'phone', t('رابطہ', 'Contact')]];
 $social = array_filter(['youtube' => setting('youtube'), 'facebook' => setting('facebook'), 'instagram' => setting('instagram'), 'tiktok' => setting('tiktok')]);
 $wa = 'https://wa.me/92' . ltrim(preg_replace('/\D/', '', setting('phone')), '0');
 ?>
@@ -29,7 +33,7 @@ $wa = 'https://wa.me/92' . ltrim(preg_replace('/\D/', '', setting('phone')), '0'
 <meta property="og:description" content="<?= e($desc) ?>">
 <meta property="og:image" content="<?= e(base_url() . (($image ?? '') ?: '/assets/img/og.png')) ?>">
 <meta property="og:url" content="<?= e($canonical) ?>">
-<meta name="theme-color" content="#13767b">
+<meta name="theme-color" content="#18757e">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/img/icon-192.png">
@@ -45,24 +49,48 @@ $wa = 'https://wa.me/92' . ltrim(preg_replace('/\D/', '', setting('phone')), '0'
 <svg width="0" height="0" class="absolute" aria-hidden="true"><clipPath id="arch" clipPathUnits="objectBoundingBox"><path d="M0 .97V.33C0 .2 .22 .11 .5 0 .78 .11 1 .2 1 .33V.97C1 .987 .987 1 .955 1H.045C.013 1 0 .987 0 .97Z"/></clipPath></svg>
 <div id="app">
 <a href="#view" class="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:rounded-xl focus:bg-surface focus:px-4 focus:py-2"><?= t('مواد پر جائیں', 'Skip to content') ?></a>
+<div class="topstrip max-lg:hidden">
+  <div class="mx-auto grid h-11 max-w-6xl grid-cols-[1fr_auto_1fr] items-center px-5">
+    <a class="flex items-center gap-2 justify-self-start" href="tel:<?= e(setting('phone')) ?>"><?= icon('phone', 'size-4') ?><bdi class="num text-sm" dir="ltr"><?= e(setting('phone')) ?></bdi></a>
+    <span class="font-urdu text-[#e3cb9c]" lang="ar" dir="rtl">بسم اللہ الرحمٰن الرحیم</span>
+    <span class="justify-self-end text-sm"><span data-hijri="<?= (int) setting('hijri_offset') ?>"></span><span class="mx-2 opacity-50">|</span><?= e(fdate(date('Y-m-d'))) ?></span>
+  </div>
+</div>
 <header class="appbar">
-  <div class="mx-auto flex h-16 max-w-6xl items-center gap-2 px-4 lg:h-20 lg:px-5">
+  <div class="mx-auto flex h-16 max-w-6xl items-center gap-1 px-4 lg:h-20 lg:px-5">
     <a href="<?= url() ?>" class="me-auto flex items-center gap-3" aria-label="<?= e($name) ?>">
       <?= logo_html('nav') ?>
     </a>
-    <nav class="hidden items-center lg:flex" aria-label="<?= t('مرکزی مینیو', 'Main menu') ?>">
-      <div class="has-pop relative">
-        <a href="<?= url('page/about') ?>" class="navlink"<?= $cur('page', 'departments') ?>><?= t('ادارہ', 'About') ?></a>
-        <div class="menu-pop absolute start-0 top-full z-50 w-64 pt-3"><div class="card p-2">
-          <?php foreach ($menuPages as $p): ?><a class="ripple block rounded-xl px-4 py-1.5 hover:bg-tint" href="<?= url('page/' . rawurlencode($p['slug'])) ?>"><?= e(tr($p, 'title')) ?></a><?php endforeach ?>
-          <a class="ripple block rounded-xl px-4 py-1.5 hover:bg-tint" href="<?= url('departments') ?>"><?= t('شعبہ جات', 'Departments') ?></a>
-        </div></div>
+    <nav class="mainnav" aria-label="<?= t('مرکزی مینیو', 'Main menu') ?>">
+      <div class="has-pop">
+        <?= $pop('pop-about', t('ادارہ', 'About'), $cur('page', 'departments', 'library', 'gallery', 'notices', 'support')) ?>
+        <div class="menu-pop" id="pop-about">
+          <?php foreach ($menuPages as $p): ?><a href="<?= url('page/' . rawurlencode($p['slug'])) ?>"><?= e(tr($p, 'title')) ?></a><?php endforeach ?>
+          <?php foreach ([['departments', t('شعبہ جات', 'Departments')], ['library', t('کتب خانہ', 'Library')], ['gallery', t('تصویری گیلری', 'Gallery')], ['notices', t('اعلانات', 'Notices')], ['support', t('ادارے کے معاون بنیں', 'Support the Idarah')]] as [$to, $label]): ?><a href="<?= url($to) ?>"><?= $label ?></a><?php endforeach ?>
+        </div>
       </div>
-      <?php foreach ($nav as [$to, $label]): ?><a href="<?= url($to) ?>" class="navlink"<?= $cur($to) ?>><?= $label ?></a><?php endforeach ?>
+      <div class="has-pop">
+        <?= $pop('pop-courses', t('کورسز', 'Courses'), $cur('courses')) ?>
+        <div class="menu-pop wide" id="pop-courses">
+          <?php foreach ($groups as $label => $list): ?><div><p class="pop-title"><?= $label ?></p>
+            <?php foreach ($list as $c): ?><a href="<?= url('courses') ?>#course-<?= $c['id'] ?>"><?= e(tr($c, 'title')) ?><small><?= e(tr($c, 'duration')) ?></small></a><?php endforeach ?></div><?php endforeach ?>
+          <a class="pop-all" href="<?= url('courses') ?>"><?= t('تمام کورسز دیکھیں', 'See all courses') . icon('arrow', 'arrow size-5') ?></a>
+        </div>
+      </div>
+      <a href="<?= url('admissions') ?>" class="navlink"<?= $cur('admissions') ?>><?= t('داخلہ', 'Admissions') ?></a>
+      <div class="has-pop">
+        <?= $pop('pop-publish', t('نشر و اشاعت', 'Publications'), $cur('magazine', 'blog', 'videos', 'columnists')) ?>
+        <div class="menu-pop wide end" id="pop-publish">
+          <div><?php foreach ($publish as [$to, $ic, $label, $note]): ?><a class="pop-main" href="<?= url($to) ?>"><?= icon($ic) ?><span><?= $label ?><small><?= $note ?></small></span></a><?php endforeach ?></div>
+          <?php if ($latest): ?><div><p class="pop-title"><?= t('تازہ بلاگ', 'Latest from the blog') ?></p>
+            <?php foreach ($latest as $p): ?><a class="pop-post" href="<?= url('blog/' . rawurlencode($p['slug'])) ?>"><?= cover($p, 'pop-thumb') ?><span><?= e(tr($p, 'title')) ?></span></a><?php endforeach ?></div><?php endif ?>
+        </div>
+      </div>
+      <a href="<?= url('contact') ?>" class="navlink"<?= $cur('contact') ?>><?= t('رابطہ', 'Contact') ?></a>
     </nav>
+    <a href="<?= url('search') ?>" class="searchbtn" aria-label="<?= t('تلاش', 'Search') ?>"><?= icon('search', 'size-5') ?></a>
     <a href="<?= e($enc($other)) ?>" hreflang="<?= $ur ? 'en' : 'ur' ?>" lang="<?= $ur ? 'en' : 'ur' ?>" class="icon-btn text-sm font-bold <?= $ur ? 'latin' : 'font-urdu' ?>"><?= $ur ? 'EN' : 'اردو' ?></a>
     <button type="button" class="icon-btn" data-theme-toggle aria-label="<?= t('لائٹ یا ڈارک موڈ', 'Light or dark mode') ?>"><?= icon('moon', 'size-5 dark:hidden') . icon('sun', 'hidden size-5 dark:block') ?></button>
-    <button type="button" class="icon-btn max-lg:!hidden" data-sheet="menu" aria-label="<?= t('تمام صفحات', 'All pages') ?>"><?= icon('grid', 'size-5') ?></button>
   </div>
 </header>
 
@@ -105,7 +133,11 @@ $wa = 'https://wa.me/92' . ltrim(preg_replace('/\D/', '', setting('phone')), '0'
     <a href="<?= url($to) ?>" class="ripple grid justify-items-center gap-1 rounded-2xl py-1 text-center text-sm font-medium"><span class="grid size-13 place-items-center rounded-2xl bg-tint text-primary"><?= icon($ic) ?></span><?= $label ?></a>
     <?php endforeach ?>
   </div>
-  <div class="mt-5 border-t border-line pt-3">
+  <div class="mt-5 border-t border-line pt-1">
+    <details class="faq border-b border-line"><summary class="flex items-center gap-3 px-2 py-3 font-semibold"><i class="nuqta"></i><?= t('تمام کورسز', 'All courses') ?><?= icon('chevron', 'chev ms-auto size-5') ?></summary>
+      <?php foreach ($courses as $c): ?><a class="ripple flex justify-between gap-3 rounded-xl py-1.5 ps-8 pe-2 hover:bg-tint" href="<?= url('courses') ?>#course-<?= $c['id'] ?>"><?= e(tr($c, 'title')) ?><span class="shrink-0 text-sm text-muted"><?= e(tr($c, 'duration')) ?></span></a><?php endforeach ?></details>
+    <?php if ($latest): ?><details class="faq mb-3 border-b border-line"><summary class="flex items-center gap-3 px-2 py-3 font-semibold"><i class="nuqta"></i><?= t('تازہ بلاگ', 'Latest from the blog') ?><?= icon('chevron', 'chev ms-auto size-5') ?></summary>
+      <?php foreach ($latest as $p): ?><a class="ripple block rounded-xl py-1.5 ps-8 pe-2 hover:bg-tint" href="<?= url('blog/' . rawurlencode($p['slug'])) ?>"><?= e(tr($p, 'title')) ?></a><?php endforeach ?></details><?php endif ?>
     <?php foreach ($menuPages as $p): ?><a class="ripple flex items-center gap-3 rounded-xl px-2 py-1.5 hover:bg-tint" href="<?= url('page/' . rawurlencode($p['slug'])) ?>"><i class="nuqta"></i><?= e(tr($p, 'title')) ?></a><?php endforeach ?>
   </div>
   <div class="mt-4 flex gap-3">

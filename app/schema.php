@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-const SCHEMA_VERSION = 1;
+const SCHEMA_VERSION = 2;
 
 /** Expands bilingual fields: ['title' => tr] becomes title_ur and title_en. */
 function columns(array $fields): array
@@ -52,7 +52,14 @@ function create_tables(): void
 function migrate_if_needed(): void
 {
     if ((int) setting('schema_version', '0') >= SCHEMA_VERSION) return;
-    create_tables();
-    save_setting('schema_version', (string) SCHEMA_VERSION);
-    settings(true);
+    // Several visitors can arrive at once after a deploy; only the first one does the work.
+    if (!val("SELECT GET_LOCK('idarah_migrate', 20)")) return;
+    $from = (int) (settings(true)['schema_version'] ?? 0);
+    if ($from < SCHEMA_VERSION) {
+        create_tables();
+        save_setting('schema_version', (string) SCHEMA_VERSION);
+        if ($from < 2) seed_columnists();
+        settings(true);
+    }
+    val("SELECT RELEASE_LOCK('idarah_migrate')");
 }

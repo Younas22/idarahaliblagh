@@ -7,7 +7,7 @@
     <?php endforeach ?>
   </div>
   <form method="post" action="<?= url('contact') ?>" class="card grid gap-5 p-6 sm:grid-cols-2 lg:p-8">
-    <div class="sm:col-span-2"><?= notice_bar() ?><h2 class="text-xl"><?= t('پیغام بھیجیں', 'Send a message') ?></h2></div>
+    <div class="sm:col-span-2"><?= notice_bar() ?><h2 class="sub"><?= t('پیغام بھیجیں', 'Send a message') ?></h2></div>
     <?= csrf_field() ?>
     <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
     <label class="field sm:col-span-2"><span><?= t('نام', 'Name') ?></span><input class="input" name="name" required maxlength="120" autocomplete="name"></label>

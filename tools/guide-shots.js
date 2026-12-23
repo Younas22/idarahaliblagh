@@ -15,7 +15,7 @@ const tmp = fs.mkdtempSync('/tmp/guide-');
 /* Runs in the page: puts a numbered badge on each target and returns the targets it could not find. */
 function mark([points, lang]) {
   const missed = [];
-  const css = 'display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#986128;color:#fff;font:700 14px/1 Alexandria,sans-serif;box-shadow:0 0 0 3px #fff,0 2px 6px rgb(0 0 0/.35);';
+  const css = 'display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#896e3e;color:#fff;font:700 14px/1 Alexandria,sans-serif;box-shadow:0 0 0 3px #fff,0 2px 6px rgb(0 0 0/.35);';
   points.forEach(([target], i) => {
     const badge = Object.assign(document.createElement('b'), { textContent: i + 1 });
     let el;

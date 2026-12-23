@@ -29,6 +29,11 @@ const FIELD_HELP = [
     'magazines.cover' => ['رسالے کے سرورق کی تصویر لگائیں۔', 'Add a picture of the front cover.'],
     'magazines.file' => ['پورے رسالے کی پی ڈی ایف لگائیں۔ لکیر پوری ہونے تک انتظار کریں۔', 'Add the PDF of the whole issue. Wait until the progress bar is full.'],
     'magazines.body' => ['اس شمارے کا تعارف اور مضامین کی فہرست لکھیں۔', 'An introduction and the list of articles in this issue.'],
+    'columnists.title' => ['کالم نگار کا پورا نام۔ بلاگ کے مضمون میں «مصنف» کے خانے میں یہی نام لکھیں گے تو مضمون ان کے صفحے پر خود آ جائے گا۔', 'The columnist’s full name. Write the same name in the “Author” field of a blog post and the article appears on their page by itself.'],
+    'columnists.role' => ['نام کے نیچے آنے والا لفظ، جیسے «مضمون نگار» یا «کالم نگار»۔', 'The words under the name, such as “Columnist”.'],
+    'columnists.cover' => ['چہرے والی چوکور تصویر بہتر ہے۔ ویب سائٹ پر تصویر گول نظر آتی ہے، اس لیے چہرہ درمیان میں ہو۔', 'A square photo works best. The website shows it in a circle, so keep the face in the middle.'],
+    'columnists.body' => ['کالم نگار کا تعارف: تعلیم، پیشہ اور دلچسپی کے موضوعات۔ اس کی پہلی سطریں فہرست میں بھی آتی ہیں۔', 'About the columnist: education, profession and subjects. The first lines also appear in the list.'],
+    'columnists.sort' => ['کون پہلے نظر آئے۔ ۱ سب سے پہلے، پھر ۲۔', 'Who comes first: 1, then 2.'],
     'videos.youtube' => ['یوٹیوب پر ویڈیو کھول کر Share دبائیں، لنک کاپی کریں اور یہاں چسپاں کریں۔', 'Open the video on YouTube, press Share, copy the link and paste it here.'],
     'videos.file' => ['ویڈیو یوٹیوب پر نہ ہو تو MP4، WebM یا MOV فائل یہاں سے اپ لوڈ کریں۔ یوٹیوب لنک اور فائل میں سے ایک کافی ہے۔', 'If the video is not on YouTube, upload an MP4, WebM or MOV file here. Either a YouTube link or a file is enough.'],
     'videos.cover' => ['یوٹیوب کی تصویر خود آ جاتی ہے۔ اپنی اپ لوڈ کی ہوئی ویڈیو کے لیے تصویر یہاں لگائیں۔', 'YouTube videos bring their own picture. Add one here for a video you uploaded.'],
@@ -83,6 +88,7 @@ const FIELD_HELP = [
 /** One opening line per content type: what it is and where it appears. */
 const MODULE_INTRO = [
     'posts' => ['یہاں سے بلاگ کے مضامین لکھے، بدلے اور حذف کیے جاتے ہیں۔ تازہ تین مضامین سرورق پر بھی آتے ہیں۔', 'Write, change and delete blog articles here. The newest three also appear on the home page.'],
+    'columnists' => ['ادارے کے کالم نگار یہاں سے شامل، تبدیل اور حذف ہوتے ہیں۔ یہ سرورق پر، مینیو میں «نشر و اشاعت» کے نیچے، اور اپنے الگ صفحے پر نظر آتے ہیں۔', 'Add, change and remove the columnists here. They appear on the home page, in the menu under Publications, and each on their own page.'],
     'magazines' => ['سہ ماہی «عرفان» کا ہر شمارہ یہاں سے پی ڈی ایف کے ساتھ شامل ہوتا ہے۔', 'Add each issue of the quarterly Irfan here, with its PDF.'],
     'videos' => ['یوٹیوب کی ویڈیو کا لنک دیں، یا اپنی ویڈیو سیدھی یہاں اپ لوڈ کریں۔', 'Paste a YouTube link, or upload your own video here.'],
     'departments' => ['ادارے کے شعبے، جیسے ناظرہ، حفظ اور درسِ نظامی۔ ہر شعبے کا اپنا صفحہ بنتا ہے۔', 'The departments, such as Nazra, Hifz and Dars-e-Nizami. Each one gets its own page.'],
@@ -96,6 +102,7 @@ const MODULE_INTRO = [
 ];
 
 const MODULE_TIPS = [
+    'columnists' => [['کسی کالم نگار کو کچھ دن کے لیے چھپانا ہو تو حذف نہ کریں، فہرست میں «شائع» دبا کر مسودہ کر دیں۔', 'To hide a columnist for a while, do not delete them. Press “Live” in the list to make the entry a draft.'], ['دوسرے صارفین (مینیجر) کو یہ حصہ تب نظر آئے گا جب «کردار و اختیارات» میں انہیں کالم نگار کی اجازت دی جائے۔', 'Managers see this section only after their role is given permission for Columnists under Roles.']],
     'videos' => [['بڑی ویڈیو کے لیے یوٹیوب بہتر ہے۔ اس سے ویب سائٹ تیز رہتی ہے اور ہوسٹنگ کی جگہ بھی بچتی ہے۔', 'YouTube is better for long videos. The website stays fast and hosting space is saved.']],
     'pages' => [['«تعارف» صفحے کا لنک (about) نہ بدلیں۔ سرورق پر تعارف اسی سے آتا ہے۔', 'Do not change the link of the About page (about). The home page takes its introduction from it.']],
     'magazines' => [['پی ڈی ایف بہت بڑی ہو تو پہلے اسے چھوٹا (compress) کر لیں، تاکہ موبائل پر جلدی کھلے۔', 'Compress a very large PDF first, so it opens quickly on phones.']],

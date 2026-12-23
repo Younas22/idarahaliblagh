@@ -45,13 +45,14 @@ function site_dispatch(string $path): void
         match ($path) { 'contact' => save_message(), 'admissions' => save_application(), default => not_found() };
     }
 
-    if ($slug !== '' && !in_array($section, ['blog', 'magazine', 'departments', 'page'], true)) not_found();
+    if ($slug !== '' && !in_array($section, ['blog', 'magazine', 'departments', 'page', 'columnists'], true)) not_found();
 
     match ($section) {
         '' => page('home', ['desc' => trs('hero')]),
         'blog' => $slug !== '' ? show_article('posts', $slug) : blog_list(),
         'magazine' => $slug !== '' ? show_article('magazines', $slug) : page('magazine', ['title' => t('سہ ماہی عرفان', 'The quarterly Irfan'), 'items' => published('magazines')]),
         'departments' => $slug !== '' ? show_article('departments', $slug) : page('departments', ['title' => t('شعبہ جات', 'Departments'), 'items' => published('departments')]),
+        'columnists' => $slug !== '' ? show_columnist($slug) : page('columnists', ['title' => t('کالم نگار', 'Columnists'), 'items' => published('columnists')]),
         'page' => $slug !== '' ? show_article('pages', $slug) : not_found(),
         'videos' => page('videos', ['title' => t('ویڈیوز', 'Videos'), 'items' => published('videos')]),
         'courses' => page('courses', ['title' => t('کورسز اور مدتِ تعلیم', 'Courses and duration'), 'items' => published('courses')]),
@@ -75,6 +76,13 @@ function show_article(string $table, string $slug): never
     page('article', ['title' => tr($item, 'title'), 'desc' => excerpt(tr($item, 'excerpt') ?: tr($item, 'body')), 'image' => $item['cover'] ?? null, 'item' => $item, 'table' => $table]);
 }
 
+function show_columnist(string $slug): never
+{
+    $item = one('columnists', $slug);
+    // Articles belong to a columnist when the post's author is the same name.
+    page('columnist', ['title' => tr($item, 'title'), 'desc' => excerpt(tr($item, 'body')), 'image' => $item['cover'], 'item' => $item, 'posts' => published('posts', "AND author_ur=? AND author_ur<>''", [$item['title_ur']], 12)]);
+}
+
 function blog_list(): never
 {
     $n = max(1, (int) ($_GET['p'] ?? 1));
@@ -88,7 +96,7 @@ function search_page(): never
     $found = [];
     if (mb_strlen($term) > 1) {
         $like = '%' . addcslashes($term, '%_\\') . '%';
-        foreach (['posts' => 'blog/', 'magazines' => 'magazine/', 'departments' => 'departments/', 'pages' => 'page/', 'courses' => 'courses', 'videos' => 'videos', 'books' => 'library', 'notices' => 'notices'] as $table => $to) {
+        foreach (['posts' => 'blog/', 'magazines' => 'magazine/', 'departments' => 'departments/', 'pages' => 'page/', 'columnists' => 'columnists/', 'courses' => 'courses', 'videos' => 'videos', 'books' => 'library', 'notices' => 'notices'] as $table => $to) {
             foreach (published($table, 'AND (title_ur LIKE ? OR title_en LIKE ?)', [$like, $like], 10) as $r)
                 $found[] = ['title' => tr($r, 'title'), 'kind' => t(...array_values(array_intersect_key(modules()[$table], ['ur' => 1, 'en' => 1]))), 'url' => url($to . (str_ends_with($to, '/') ? $r['slug'] : ''))];
         }
@@ -122,8 +130,8 @@ function save_application(): never
 
 function sitemap(): never
 {
-    $paths = ['', 'departments', 'courses', 'admissions', 'blog', 'magazine', 'videos', 'library', 'gallery', 'notices', 'contact', 'support'];
-    foreach (['posts' => 'blog/', 'magazines' => 'magazine/', 'departments' => 'departments/', 'pages' => 'page/'] as $table => $base)
+    $paths = ['', 'departments', 'courses', 'admissions', 'blog', 'magazine', 'videos', 'columnists', 'library', 'gallery', 'notices', 'contact', 'support'];
+    foreach (['posts' => 'blog/', 'magazines' => 'magazine/', 'departments' => 'departments/', 'columnists' => 'columnists/', 'pages' => 'page/'] as $table => $base)
         foreach (published($table) as $r) $paths[] = $base . rawurlencode($r['slug']);
     header('Content-Type: application/xml; charset=utf-8');
     echo '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">';
@@ -143,7 +151,7 @@ function robots(): never
 function manifest(): never
 {
     header('Content-Type: application/manifest+json');
-    exit(json_encode(['name' => 'ادارہ الابلاغ', 'short_name' => 'الابلاغ', 'start_url' => '/', 'display' => 'standalone', 'dir' => 'rtl', 'lang' => 'ur', 'background_color' => '#0b3f45', 'theme_color' => '#13767b',
+    exit(json_encode(['name' => 'ادارہ الابلاغ', 'short_name' => 'الابلاغ', 'start_url' => '/', 'display' => 'standalone', 'dir' => 'rtl', 'lang' => 'ur', 'background_color' => '#0b3f45', 'theme_color' => '#18757e',
         'icons' => [['src' => '/assets/img/icon-192.png', 'sizes' => '192x192', 'type' => 'image/png'], ['src' => '/assets/img/icon-512.png', 'sizes' => '512x512', 'type' => 'image/png', 'purpose' => 'any maskable']]], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
 }
 
@@ -159,12 +167,12 @@ function logo_html(string $place): string
     foreach ($langs as $i => $l) {
         $file = setting("logo_$l");
         if ($file) { $out .= '<img src="' . e($file) . '" alt="" class="logo-img' . ($nav ? '' : ' logo-foot') . '">'; continue; }
-        $mark = '<span class="' . ($nav ? 'w-9 text-accent lg:w-11' : 'w-14 text-[#e0ae78]') . '">' . svg('mark') . '</span>';
+        $mark = '<span class="' . ($nav ? 'w-9 text-accent lg:w-11' : 'w-14 text-[#d8bd8a]') . '">' . svg('mark') . '</span>';
         // The arches appear once, even when both built-in logos are shown.
         $hasMark = $i > 0 && !setting('logo_ur');
         $out .= $l === 'ur'
-            ? ($nav ? $mark : '') . '<span class="' . ($nav ? 'w-28 text-primary lg:w-36' : 'w-56 text-[#e0ae78]') . '">' . svg('calligraphy') . '</span>'
-            : ($hasMark ? '' : $mark) . '<span dir="ltr" class="logo-text text-start ' . ($nav ? 'text-primary' : 'text-[#e0ae78] text-xl') . ($nav && count($langs) > 1 ? ' max-sm:!text-[.8rem]' : '') . '">Idarah<br>Al-Iblagh</span>';
+            ? ($nav ? $mark : '') . '<span class="' . ($nav ? 'w-28 text-primary lg:w-36' : 'w-56 text-[#d8bd8a]') . '">' . svg('calligraphy') . '</span>'
+            : ($hasMark ? '' : $mark) . '<span dir="ltr" class="logo-text text-start ' . ($nav ? 'text-primary' : 'text-[#d8bd8a] text-xl') . ($nav && count($langs) > 1 ? ' max-sm:!text-[.8rem]' : '') . '">Idarah<br>Al-Iblagh</span>';
     }
     return $out;
 }
@@ -173,6 +181,17 @@ function cover(array $r, string $class = 'aspect-[16/10]'): string
 {
     $img = $r['cover'] ?? '';
     return '<span class="cover block v' . ($r['id'] % 3) . ' ' . $class . '">' . ($img ? '<img src="' . e($img) . '" alt="" loading="lazy">' : '<span class="art">' . svg('mark') . '</span>') . '</span>';
+}
+
+/** A columnist's round photo in its star frame, or the pen while there is no photo. */
+function writer_photo(array $w): string
+{
+    return '<span class="writer-photo"><span>' . ($w['cover'] ? '<img src="' . e($w['cover']) . '" alt="" loading="lazy">' : icon('feather', 'size-12')) . '</span></span>';
+}
+
+function back_link(string $to, string $label): string
+{
+    return '<a href="' . url($to) . '" class="mb-2 inline-flex items-center gap-2 font-semibold text-[#e3cb9c]">' . icon('arrow', 'size-5 ltr:rotate-180') . e($label) . '</a>';
 }
 
 function video_box(array $v, string $class = 'rounded-2xl'): string
@@ -186,14 +205,20 @@ function video_box(array $v, string $class = 'rounded-2xl'): string
     return '';
 }
 
-function heading(string $text, string $to = '', string $link = ''): string
+/** A section title in its shaped plaque, with an optional line below and link beside it. */
+function heading(string $text, string $to = '', string $link = '', string $sub = ''): string
 {
-    return '<div class="reveal mb-6 flex items-end justify-between gap-4 lg:mb-9"><h2 class="title-lg">' . e($text) . '</h2>' . ($to ? '<a href="' . url($to) . '" class="flex shrink-0 items-center gap-2 pb-1 font-semibold text-primary">' . e($link ?: t('سب دیکھیں', 'See all')) . icon('arrow', 'arrow size-5') . '</a>' : '') . '</div>';
+    return '<div class="reveal mb-7 flex flex-wrap items-center gap-x-5 gap-y-3 lg:mb-9"><h2 class="plaque">' . e($text) . '</h2><i class="rule"></i>'
+        . ($to ? '<a href="' . url($to) . '" class="flex shrink-0 items-center gap-2 font-semibold text-primary">' . e($link ?: t('سب دیکھیں', 'See all')) . icon('arrow', 'arrow size-5') . '</a>' : '')
+        . ($sub ? '<p class="w-full text-lg text-muted">' . e($sub) . '</p>' : '') . '</div>';
 }
 
-function page_head(string $title, string $lead = ''): string
+/** The top of every page except the home page: one of the three dome pictures beside the title. */
+function page_head(string $title, string $lead = '', string $above = ''): string
 {
-    return '<header class="mx-auto max-w-6xl px-5 pt-8 pb-8 lg:pt-14 lg:pb-10"><h1 class="title-xl enter">' . e($title) . '</h1>' . ($lead ? '<p class="enter mt-3 max-w-2xl text-muted lg:text-lg" style="--i:1">' . e($lead) . '</p>' : '') . '</header>';
+    $photo = crc32($GLOBALS['path'] ?? '') % 3 + 1;
+    return '<header class="pagehead"><img src="' . asset("img/domes/$photo.webp") . '" alt="" width="1280" height="853" fetchpriority="high"><div class="mx-auto max-w-6xl px-5"><div class="pagehead-text">' . $above
+        . '<h1 class="title-xl enter">' . e($title) . '</h1>' . ($lead ? '<p class="enter mt-2 text-white/90 lg:text-lg" style="--i:1">' . e($lead) . '</p>' : '') . '</div></div></header>';
 }
 
 function empty_state(string $icon, string $text): string

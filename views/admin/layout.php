@@ -36,7 +36,7 @@ $guide = function (string $class) use ($here) { ?><a href="/admin/guide/<?= e($h
 <div id="progress"></div>
 <div id="app"<?= $bare ? '' : ' class="shell"' ?>>
 <?php if ($bare): ?><main id="view"><?= $content ?></main><?php else: ?>
-<aside class="sidebar"><a href="/admin" class="mb-3 flex items-center gap-3 px-3"><span class="w-9 text-[#e0ae78]"><?= svg('mark') ?></span><span class="w-28"><?= svg('calligraphy') ?></span></a><?php $menu() ?></aside>
+<aside class="sidebar"><a href="/admin" class="mb-3 flex items-center gap-3 px-3"><span class="w-9 text-[#d8bd8a]"><?= svg('mark') ?></span><span class="w-28"><?= svg('calligraphy') ?></span></a><?php $menu() ?></aside>
 <div class="min-w-0">
   <header class="topbar">
     <button type="button" class="icon-btn lg:hidden" data-drawer aria-label="<?= t('مینیو', 'Menu') ?>"><?= icon('menu') ?></button>

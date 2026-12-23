@@ -8,8 +8,8 @@
 @theme {
   --font-sans: "Alexandria", "Mehr", system-ui, sans-serif;
   --font-urdu: "Mehr", "Alexandria", "Noto Nastaliq Urdu", serif;
-  --color-teal: #13767b;
-  --color-bronze: #986128;
+  --color-teal: #18757e;
+  --color-bronze: #896e3e;
 }
 /* These follow the light or dark theme set in the :root blocks below. */
 @theme inline {
@@ -30,12 +30,12 @@
   :root {
     color-scheme: light;
     --bg: #f1f6f6; --surface: #ffffff; --tint: #dfebeb; --ink: #0b2a2d; --muted: #466467;
-    --line: #cfdede; --primary: #13767b; --accent: #986128;
+    --line: #cfdede; --primary: #18757e; --accent: #896e3e;
   }
   .dark {
     color-scheme: dark;
     --bg: #07191c; --surface: #0d2629; --tint: #143439; --ink: #e4f0ef; --muted: #9ab7b7;
-    --line: #1f4147; --primary: #56bdc1; --accent: #dca56c;
+    --line: #1f4147; --primary: #5cbcc6; --accent: #d2b57f;
   }
   /* Urdu sizes follow banuri.edu.pk, as the client asked: 18px text, 24px card titles, 30px section titles. */
   :root[lang="ur"] {

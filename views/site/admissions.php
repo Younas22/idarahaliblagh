@@ -5,7 +5,7 @@
   <div class="card p-5 lg:p-9"><?= view('site/_rules', ['rules' => $rules]) ?></div>
   <div class="mt-14 grid gap-12 lg:grid-cols-[1.35fr_1fr]">
     <section id="apply">
-      <h2 class="title-lg mb-5"><?= t('آن لائن داخلہ فارم', 'Online admission form') ?></h2>
+      <h2 class="plaque mb-6"><?= t('آن لائن داخلہ فارم', 'Online admission form') ?></h2>
       <?php if ($open): ?>
       <form method="post" action="<?= url('admissions') ?>" class="grid gap-5 sm:grid-cols-2">
         <?= csrf_field() ?>
@@ -24,7 +24,7 @@
       </form>
       <?php else: ?><p class="card p-6"><?= t('آن لائن داخلہ فارم فی الحال بند ہے۔ معلومات کے لیے فون کریں۔', 'The online form is closed at present. Please call for information.') ?></p><?php endif ?>
     </section>
-    <?php if ($faqs): ?><section><h2 class="title-lg mb-3"><?= t('عام سوالات', 'Common questions') ?></h2>
+    <?php if ($faqs): ?><section><h2 class="plaque mb-6"><?= t('عام سوالات', 'Common questions') ?></h2>
       <?php foreach ($faqs as $f): ?><details class="faq border-b border-line"><summary class="flex items-center gap-4 py-3.5 font-semibold"><i class="nuqta"></i><?= e(tr($f, 'title')) ?></summary><div class="prose ps-6 pb-4 text-muted"><?= tr($f, 'body') ?></div></details><?php endforeach ?>
     </section><?php endif ?>
   </div>

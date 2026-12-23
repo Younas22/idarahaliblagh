@@ -24,6 +24,14 @@ function modules(): array
             'body' => ['rich', 'مضمون', 'Article', ['tr' => true]],
             'published_at' => ['date', 'تاریخ', 'Date'],
         ]],
+        'columnists' => ['ur' => 'کالم نگار', 'en' => 'Columnists', 'one' => 'Columnist', 'icon' => 'feather', 'order' => 'sort, id', 'public' => 'columnists', 'fields' => [
+            'title' => ['text', 'نام', 'Name', ['tr' => true, 'required' => true]],
+            'slug' => ['slug', 'لنک', 'Link (slug)'],
+            'role' => ['text', 'حیثیت', 'Role', ['tr' => true]],
+            'cover' => ['image', 'تصویر', 'Photo'],
+            'body' => ['rich', 'تعارف', 'About the columnist', ['tr' => true]],
+            'sort' => ['number', 'ترتیب', 'Order'],
+        ]],
         'magazines' => ['ur' => 'رسالہ عرفان', 'en' => 'Irfan magazine', 'one' => 'Issue', 'icon' => 'book', 'order' => 'published_at DESC, id DESC', 'public' => 'magazine', 'fields' => [
             'title' => ['text', 'عنوان', 'Title', ['tr' => true, 'required' => true]],
             'slug' => ['slug', 'لنک', 'Link (slug)'],

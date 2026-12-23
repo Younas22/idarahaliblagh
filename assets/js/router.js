@@ -36,7 +36,15 @@ function swap({ html }) {
   return true;
 }
 
-export async function visit(href, { push = true, scroll = 0, options } = {}) {
+/** Goes to the saved position, or to the item a link such as /courses#course-3 points at. */
+function land(top, hash) {
+  const item = hash && document.getElementById(hash.slice(1));
+  if (!item) { scrollTo({ top, behavior: 'instant' }); return; }
+  item.classList.add('target');
+  item.scrollIntoView({ block: 'center', behavior: 'instant' });
+}
+
+export async function visit(href, { push = true, scroll = 0, hash = '', options } = {}) {
   const mine = ++ticket;
   root.classList.add('loading');
   try {
@@ -45,7 +53,7 @@ export async function visit(href, { push = true, scroll = 0, options } = {}) {
     if (options) cache.clear();
     if (!page.html) { location.assign(href); return; }
     let ok = true;
-    const run = () => { ok = swap(page); if (ok) scrollTo({ top: scroll, behavior: 'instant' }); };
+    const run = () => { ok = swap(page); if (ok) land(scroll, hash); };
     if (document.startViewTransition && !document.hidden) {
       const change = document.startViewTransition(run);
       change.ready.catch(() => {}); // a faster second click may skip the animation
@@ -90,7 +98,7 @@ document.addEventListener('click', (e) => {
   e.preventDefault();
   history.replaceState({ y: scrollY }, '');
   document.querySelectorAll('dialog[open]').forEach((d) => d.close());
-  visit(url.pathname + url.search);
+  visit(url.pathname + url.search, { hash: url.hash });
 });
 
 if (!location.pathname.startsWith('/admin')) {

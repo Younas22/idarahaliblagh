@@ -5,6 +5,7 @@ define('ROOT', __DIR__);
 require ROOT . '/app/core.php';
 require ROOT . '/app/modules.php';
 require ROOT . '/app/schema.php';
+require ROOT . '/app/columnists.php';
 
 $path = trim(rawurldecode(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) ?: '/'), '/');
 

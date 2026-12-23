@@ -13,8 +13,8 @@ $soft = !empty($onDark) ? 'text-white/75' : 'text-muted'; $idle = !empty($onDark
     <?php endforeach ?>
   </dl>
   <div class="mt-6 grid gap-8 md:grid-cols-2">
-    <div class="prose"><h3 class="mb-2 font-bold"><?= t('اہلیت و شرائط', 'Eligibility') ?></h3><?= tr($r, 'body') ?></div>
-    <div class="prose"><h3 class="mb-2 font-bold"><?= t('ضروری کاغذات', 'Required documents') ?></h3><ul><?php foreach (array_filter(array_map('trim', explode("\n", tr($r, 'documents')))) as $d): ?><li><?= e($d) ?></li><?php endforeach ?></ul></div>
+    <div class="prose"><h3 class="sub mb-3"><?= t('اہلیت و شرائط', 'Eligibility') ?></h3><?= tr($r, 'body') ?></div>
+    <div class="prose"><h3 class="sub mb-3"><?= t('ضروری کاغذات', 'Required documents') ?></h3><ul><?php foreach (array_filter(array_map('trim', explode("\n", tr($r, 'documents')))) as $d): ?><li><?= e($d) ?></li><?php endforeach ?></ul></div>
   </div>
 </div>
 <?php endforeach ?>

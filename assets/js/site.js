@@ -24,7 +24,7 @@ function prayerTimes(lat, lng, date) {
 const clock = (h) => { const m = Math.round(h * 60); const hr = Math.floor(m / 60) % 12 || 12; return `${hr}:${String(m % 60).padStart(2, '0')}`; };
 const hourNow = () => { const [h, m] = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Karachi', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date()).split(':'); return (+h % 24) + m / 60; };
 
-function sky() {
+function prayers() {
   const el = $('[data-lat]');
   if (!el) return;
   const t = prayerTimes(+el.dataset.lat, +el.dataset.lng, new Date());
@@ -35,28 +35,20 @@ function sky() {
     p.classList.toggle('next', p.dataset.prayer === next);
     $('time', p).textContent = clock(t[p.dataset.prayer]);
   });
-  const hero = $('.sky');
-  if (hero) {
-    const phase = now < t.fajr || now >= t.isha ? 'isha' : now < t.sunrise + 0.5 ? 'fajr' : now < t.asr ? 'day' : now < t.maghrib - 0.4 ? 'asr' : 'maghrib';
-    hero.dataset.sky = phase;
-    // The sun crosses from east (right) to west (left); the moon takes over at night.
-    const day = (now - t.sunrise) / (t.maghrib - t.sunrise);
-    const night = phase === 'isha'; // the moon hangs between the two lamps
-    const f = Math.min(1, Math.max(0, day));
-    hero.style.setProperty('--x', night ? 0.5 : (0.95 - f * 0.9).toFixed(3));
-    hero.style.setProperty('--y', night ? 1.02 : (0.12 + Math.sin(f * Math.PI) * 0.8).toFixed(3));
-  }
-  const hijri = $('[data-hijri]');
-  if (hijri) {
-    const date = new Date(Date.now() + (+hijri.dataset.hijri || 0) * 864e5);
+}
+
+function hijriDate() {
+  const all = $$('[data-hijri]');
+  if (all.length) {
+    const date = new Date(Date.now() + (+all[0].dataset.hijri || 0) * 864e5);
     const part = Object.fromEntries(new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn', { timeZone: 'Asia/Karachi', day: 'numeric', month: 'numeric', year: 'numeric' }).formatToParts(date).map((p) => [p.type, p.value]));
     const ur = ['محرم', 'صفر', 'ربیع الاول', 'ربیع الثانی', 'جمادی الاولیٰ', 'جمادی الثانیہ', 'رجب', 'شعبان', 'رمضان', 'شوال', 'ذیقعدہ', 'ذوالحجہ'];
     const en = ['Muharram', 'Safar', 'Rabi al-Awwal', 'Rabi al-Thani', 'Jumada al-Ula', 'Jumada al-Akhirah', 'Rajab', 'Shaban', 'Ramadan', 'Shawwal', 'Dhu al-Qadah', 'Dhu al-Hijjah'];
     const names = document.documentElement.lang === 'ur' ? ur : en;
-    hijri.textContent = `${part.day} ${names[part.month - 1]} ${part.year}`;
+    all.forEach((el) => { el.textContent = `${part.day} ${names[part.month - 1]} ${part.year}`; });
   }
 }
-setInterval(sky, 60000);
+setInterval(() => { prayers(); hijriDate(); }, 60000);
 
 /* ---------- Reveal on scroll ---------- */
 const seen = new IntersectionObserver((items) => items.forEach((i) => { if (i.isIntersecting) { i.target.classList.add('seen'); seen.unobserve(i.target); } }), { rootMargin: '0px 0px -8% 0px' });
@@ -65,11 +57,26 @@ addEventListener('scroll', onScroll, { passive: true });
 
 function init() {
   $$('.reveal').forEach((el) => seen.observe(el));
-  sky();
+  prayers();
+  hijriDate();
   onScroll();
 }
 document.addEventListener('page', init);
 init();
+
+/* ---------- Top menu: opens on hover (CSS), and on tap or Enter here ---------- */
+const openPop = (pop) => $$('.has-pop').forEach((p) => { const on = p === pop; p.classList.toggle('open', on); $('button', p).setAttribute('aria-expanded', on); });
+document.addEventListener('click', (e) => {
+  const button = e.target.closest('.has-pop > button');
+  const pop = button?.parentElement;
+  openPop(pop && !pop.classList.contains('open') ? pop : null);
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape') return;
+  $('.has-pop.open > button')?.focus();
+  openPop(null);
+});
+document.addEventListener('focusin', (e) => { if (!e.target.closest('.has-pop.open')) openPop(null); });
 
 document.addEventListener('click', (e) => {
   const yt = e.target.closest('[data-yt]');
