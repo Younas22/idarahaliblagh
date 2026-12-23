@@ -129,6 +129,7 @@ function guide_topics(): array
                 ['login', 'login', ['لاگ اِن کریں', 'Sign in'], [
                     ['field:email', 'ای میل', 'Email', 'وہ ای میل لکھیں جس پر آپ کا اکاؤنٹ بنا ہے۔', 'The email your account was made with.'],
                     ['field:password', 'پاس ورڈ', 'Password', 'اپنا پاس ورڈ لکھیں۔ آٹھ بار غلط ہو تو ۱۵ منٹ انتظار کرنا پڑتا ہے۔', 'Your password. After eight wrong tries you must wait 15 minutes.'],
+                    ['[data-eye]', 'آنکھ کا نشان', 'The eye', 'اسے دبائیں تو لکھا ہوا پاس ورڈ نظر آتا ہے۔ دوبارہ دبانے سے چھپ جاتا ہے۔', 'Press it to see the password you typed. Press again to hide it.'],
                     ['button.btn-a', 'داخل ہوں', 'Sign in', 'یہ بٹن دبائیں، ڈیش بورڈ کھل جائے گا۔', 'Press this and the dashboard opens.'],
                 ]],
                 ['profile', 'profile', ['نام یا پاس ورڈ بدلیں', 'Change your name or password'], [

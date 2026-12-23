@@ -182,6 +182,19 @@ document.addEventListener('submit', async (e) => {
   }
   dirty = false;
 }, true);
+/* ---------- Show or hide a password ---------- */
+document.addEventListener('click', (e) => {
+  const eye = e.target.closest('[data-eye]');
+  if (!eye) return;
+  const input = $('input', eye.parentElement);
+  const show = input.type === 'password';
+  input.type = show ? 'text' : 'password';
+  eye.setAttribute('aria-pressed', show);
+  eye.title = show ? say('پاس ورڈ چھپائیں', 'Hide password') : say('پاس ورڈ دکھائیں', 'Show password');
+  eye.setAttribute('aria-label', eye.title);
+  input.focus();
+});
+
 document.addEventListener('click', async (e) => {
   const a = e.target.closest('a[href^="/admin"]');
   if (a && dirty && !a.target) {

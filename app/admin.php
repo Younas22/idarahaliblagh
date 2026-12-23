@@ -368,6 +368,12 @@ function delete_button(string $to): string
 {
     return '<form method="post" action="/admin/' . $to . '/delete" data-confirm="' . t('کیا آپ واقعی حذف کرنا چاہتے ہیں؟ یہ واپس نہیں ہو سکے گا۔', 'Delete this? It cannot be undone.') . '">' . csrf_field() . '<button class="icon-btn text-[#b3402e] dark:text-[#f0907f]" aria-label="' . t('حذف کریں', 'Delete') . '">' . icon('trash', 'size-5') . '</button></form>';
 }
+/** The eye inside a password box: shows or hides what was typed. */
+function eye_button(): string
+{
+    return '<button type="button" class="eye" data-eye aria-pressed="false" aria-label="' . t('پاس ورڈ دکھائیں', 'Show password') . '" title="' . t('پاس ورڈ دکھائیں', 'Show password') . '">' . icon('eye', 'size-5') . icon('eye-off', 'size-5') . '</button>';
+}
+
 function pager(string $to, int $n, bool $more): string
 {
     if ($n < 2 && !$more) return '';

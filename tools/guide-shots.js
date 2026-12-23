@@ -34,6 +34,7 @@ function mark([points, lang]) {
     if (el.closest('.topbar')) { x = box.left + box.width / 2 - 13; y = box.bottom - 9; } // under the icon
     else if (el.closest('.tools')) { x = box.left + box.width / 2 - 13; y = box.bottom + scrollY - 6; }
     else if (el.closest('.rowline') && !el.matches('.status, form')) { x = rtl ? box.right + 4 : box.left - 30; y = box.top + scrollY + box.height / 2 - 13; } // beside the name, not on it
+    if (el.matches('[data-eye]')) { x = box.left - 24; y = box.top + scrollY + box.height / 2 - 13; } // inside the password box
     x = Math.min(innerWidth - 30, Math.max(4, x));
     badge.style.cssText = `${css}position:absolute;z-index:999;left:${x}px;top:${y}px;`;
     document.body.append(badge);

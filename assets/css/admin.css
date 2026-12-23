@@ -54,6 +54,13 @@
 .a-field { display: block; min-width: 0; } .a-field[hidden] { display: none; }
 .a-field > span { display: block; margin-bottom: .2rem; font-weight: 600; font-size: .92rem; }
 .a-input { width: 100%; min-height: 3rem; padding: .4rem 1rem; border: 1.5px solid var(--line); border-radius: .85rem; background: var(--bg); color: var(--ink); transition: border-color .2s; }
+.pass { position: relative; display: block; }
+.a-field > .pass { margin: 0; font-weight: inherit; font-size: inherit; }
+.pass .a-input { padding-right: 3.2rem; }
+.pass .a-input::-ms-reveal { display: none; }
+.eye { position: absolute; right: .2rem; top: 0; bottom: 0; margin: auto; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 999px; color: var(--muted); transition: color .2s; }
+.eye:hover, .eye[aria-pressed="true"] { color: var(--primary); }
+.eye[aria-pressed="false"] svg:first-child, .eye[aria-pressed="true"] svg:last-child { display: none; }
 .a-input:focus { outline: 0; border-color: var(--primary); box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 16%, transparent); }
 .a-switch { display: inline-flex; align-items: center; gap: .75rem; min-height: 3rem; font-weight: 600; }
 .a-switch input { position: absolute; opacity: 0; }
