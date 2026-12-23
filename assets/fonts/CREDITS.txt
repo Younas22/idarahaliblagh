@@ -1,0 +1,7 @@
+mehr.woff2: Mehr Nastaliq Web 2.00, by Mehr Type with the Center for Speech and
+Language Technologies (CSaLT), Information Technology University, Lahore.
+Calligraphy by Nasrullah Mehr, font by Muhammad Zeeshan Nasar.
+Licence: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
+Converted from the npm package "mehr" 2.0.1 to WOFF2. No other change.
+
+alexandria.woff2: Alexandria, SIL Open Font License 1.1.

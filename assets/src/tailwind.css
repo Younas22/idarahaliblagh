@@ -6,8 +6,8 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-sans: "Alexandria", "Nastaliq", system-ui, sans-serif;
-  --font-urdu: "Nastaliq", "Alexandria", "Noto Nastaliq Urdu", serif;
+  --font-sans: "Alexandria", "Mehr", system-ui, sans-serif;
+  --font-urdu: "Mehr", "Alexandria", "Noto Nastaliq Urdu", serif;
   --color-teal: #13767b;
   --color-bronze: #986128;
 }
@@ -25,7 +25,7 @@
 
 @layer base {
   @font-face { font-family: "Alexandria"; src: url("../fonts/alexandria.woff2") format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0000-00FF, U+2000-206F, U+20A8, U+2122; }
-  @font-face { font-family: "Nastaliq"; src: url("../fonts/nastaliq.woff2") format("woff2"); font-weight: 400 700; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF; }
+  @font-face { font-family: "Mehr"; src: url("../fonts/mehr.woff2") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0020, U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF; }
 
   :root {
     color-scheme: light;
@@ -37,10 +37,13 @@
     --bg: #07191c; --surface: #0d2629; --tint: #143439; --ink: #e4f0ef; --muted: #9ab7b7;
     --line: #1f4147; --primary: #56bdc1; --accent: #dca56c;
   }
-  /* Nastaliq needs far more line height than Latin at every size. */
-  :root[lang="ur"] { --text-sm--line-height: 2; --text-base--line-height: 2.15; --text-lg--line-height: 2.05; --text-xl--line-height: 2; --text-2xl--line-height: 1.95; }
+  /* Urdu sizes follow banuri.edu.pk, as the client asked: 18px text, 24px card titles, 30px section titles. */
+  :root[lang="ur"] {
+    --text-sm: 1rem; --text-sm--line-height: 1.65; --text-base: 1.125rem; --text-base--line-height: 1.7; --text-lg: 1.25rem; --text-lg--line-height: 1.7;
+    --text-xl: 1.5rem; --text-xl--line-height: 1.65; --text-2xl: 1.75rem; --text-2xl--line-height: 1.6;
+  }
   body { @apply bg-bg text-ink font-sans antialiased; }
-  [lang="ur"] body { font-family: var(--font-urdu); line-height: 2.15; }
-  [lang="ur"] :where(input, select, textarea, button) { font-family: var(--font-urdu); }
+  [lang="ur"] body { font-family: var(--font-urdu); font-size: 1.125rem; line-height: 1.7; word-spacing: .1em; }
+  [lang="ur"] :where(input, select, textarea, button) { font-family: var(--font-urdu); word-spacing: inherit; }
   button, a, summary, label[for], select { cursor: pointer; }
 }

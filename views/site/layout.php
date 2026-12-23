@@ -33,7 +33,7 @@ $wa = 'https://wa.me/92' . ltrim(preg_replace('/\D/', '', setting('phone')), '0'
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/img/icon-192.png">
-<?php if ($ur): ?><link rel="preload" href="/assets/fonts/nastaliq.woff2" as="font" type="font/woff2" crossorigin><?php endif ?>
+<?php if ($ur): ?><link rel="preload" href="/assets/fonts/mehr.woff2" as="font" type="font/woff2" crossorigin><?php endif ?>
 <script src="<?= asset('js/theme.js') ?>"></script>
 <link rel="stylesheet" href="<?= asset('css/tailwind.css') ?>">
 <link rel="stylesheet" href="<?= asset('css/site.css') ?>">
