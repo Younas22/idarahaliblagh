@@ -61,8 +61,8 @@ $glyphs = ['book', 'pen', 'cap', 'arch'];
     <?= heading(t('شعبہ جات', 'Departments'), 'departments') ?>
     <div class="snap-row">
       <?php foreach ($departments as $i => $d): ?>
-      <a href="<?= url('departments/' . rawurlencode($d['slug'])) ?>" class="door reveal" style="--i:<?= $i ?>"><span>
-        <i class="glyph"><?= icon($glyphs[$i % 4], 'w-full') ?></i>
+      <a href="<?= url('departments/' . rawurlencode($d['slug'])) ?>" class="door reveal<?= $d['cover'] ? ' has-photo' : '' ?>" style="--i:<?= $i ?>"><span>
+        <?php if ($d['cover']): ?><img class="photo" src="<?= e($d['cover']) ?>" alt="" loading="lazy"><?php else: ?><i class="glyph"><?= icon($glyphs[$i % 4], 'w-full') ?></i><?php endif ?>
         <strong class="text-xl font-bold"><?= e(tr($d, 'title')) ?></strong>
         <span class="mt-1 mb-3 text-[.95em] opacity-85"><?= e(tr($d, 'excerpt')) ?></span>
         <?= icon('arrow', 'arrow mt-auto size-6') ?>
