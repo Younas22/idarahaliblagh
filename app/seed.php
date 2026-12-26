@@ -106,6 +106,7 @@ function seed(): void
     insert('notices', ['title_ur' => 'حفظ و ناظرہ میں داخلے شوال کے آغاز سے', 'title_en' => 'Hifz and Nazra admissions from the beginning of Shawwal', 'body_ur' => $p('ضرورت کے مطابق سال بھر بھی داخلہ ممکن ہے۔'), 'body_en' => $p('Admission is also possible through the year as required.'), 'published_at' => $today]);
 
     seed_columnists();
+    seed_articles();
 
     /* ---- Blog ---- */
     foreach ([

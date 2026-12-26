@@ -5,7 +5,8 @@ $meta = array_filter([tr($item, 'category'), tr($item, 'author'), $table === 'ma
 <?= page_head($title, implode(t('، ', ', '), $meta), back_link(...$back)) ?>
 <article class="mx-auto max-w-3xl px-5">
   <?php if (!empty($item['cover'])): ?><img src="<?= e($item['cover']) ?>" alt="" class="mb-7 w-full rounded-3xl"><?php endif ?>
-  <div class="prose enter text-lg" style="--i:1"><?= tr($item, 'body') ?></div>
+  <?php $urduOnly = lang() === 'en' && !trim((string) ($item['body_en'] ?? '')); if ($urduOnly): ?><p class="mb-6 rounded-2xl bg-tint px-5 py-3">This article is available in Urdu.</p><?php endif ?>
+  <div class="prose enter text-lg"<?= $urduOnly ? ' lang="ur" dir="rtl"' : '' ?> style="--i:1"><?= tr($item, 'body') ?></div>
   <?php if (!empty($item['file'])): ?>
   <div class="mt-8 flex flex-wrap gap-3"><a class="btn btn-primary" href="<?= e($item['file']) ?>" target="_blank"><?= icon('book', 'size-5') . t('پڑھیں', 'Read') ?></a><a class="btn btn-tonal" href="<?= e($item['file']) ?>" download><?= icon('download', 'size-5') . t('پی ڈی ایف ڈاؤن لوڈ', 'Download PDF') ?></a></div>
   <?php endif ?>

@@ -271,6 +271,9 @@ a:hover .cover .art { translate: 0 -4%; }
 .prose img { border-radius: 1rem; max-width: 100%; height: auto; }
 .prose table { width: 100%; border-collapse: collapse; } .prose td, .prose th { border: 1px solid var(--line); padding: .5rem .75rem; text-align: start; }
 [lang="en"] .prose { line-height: 1.8; }
+/* An Urdu article on the English side of the site */
+[lang="en"] .prose[lang="ur"] { font-family: var(--font-urdu); font-size: 1.25rem; line-height: 1.7; word-spacing: .1em; }
+[lang="en"] .prose[lang="ur"] :is(h2, h3) { letter-spacing: 0; line-height: 1.6; }
 
 /* ---------- Motion between pages and on scroll ---------- */
 .js .reveal { opacity: 0; translate: 0 2rem; transition: opacity .7s, translate .7s cubic-bezier(.2, .8, .2, 1); transition-delay: calc(var(--i, 0) * 80ms); }
