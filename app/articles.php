@@ -1,19 +1,33 @@
 <?php
 declare(strict_types=1);
 
-/** Articles the client sent for publishing. Each is added to the blog once; after that it is edited in the admin panel. */
-function seed_articles(): void
-{
-    if (val("SELECT id FROM posts WHERE slug='hurmat-e-qahwa'")) return;
-    insert('posts', [
-        'slug' => 'hurmat-e-qahwa',
+/**
+ * Articles the client sent for publishing, each under the SCHEMA_VERSION that adds it.
+ * An article is added to the blog once; after that it is edited, or deleted, in the admin panel.
+ * The text is in app/articles/<slug>.html and the picture in assets/img/articles/<slug>.jpg.
+ */
+const ARTICLES = [
+    3 => ['slug' => 'hurmat-e-qahwa',
         'title_ur' => 'حرمتِ قہوہ کے بارے میں غلط فہمیاں', 'title_en' => 'Misconceptions about the prohibition of coffee',
-        'category_ur' => 'فقہ', 'category_en' => 'Fiqh',
-        'author_ur' => 'عرفات فانی', 'author_en' => 'Arafat Fani',
-        'cover' => seed_photo('articles/hurmat-e-qahwa.jpg', 'hurmat-e-qahwa.jpg'),
+        'category_ur' => 'فقہ', 'category_en' => 'Fiqh', 'author_ur' => 'عرفات فانی', 'author_en' => 'Arafat Fani',
         'excerpt_ur' => 'علماء کبھی کافی کی حرمت پر متفق نہیں تھے۔ یہ ایک شدید فقہی اختلاف تھا، جس میں اکثریت جواز کی قائل تھی۔',
         'excerpt_en' => 'Scholars never agreed that coffee was forbidden. It was an intense legal dispute, in which the majority held it to be permissible.',
-        'body_ur' => file_get_contents(ROOT . '/app/articles/hurmat-e-qahwa.html'), 'body_en' => '',
-        'published_at' => '2026-12-26',
-    ]);
+        'published_at' => '2026-12-26'],
+    4 => ['slug' => 'aini-hukmrani',
+        'title_ur' => 'آئینی حکمرانی اور ہماری تاریخی روایت', 'title_en' => 'Constitutional rule and our historical tradition',
+        'category_ur' => 'سیاست و تاریخ', 'category_en' => 'Politics and history', 'author_ur' => 'وحید مراد', 'author_en' => 'Waheed Murad',
+        'excerpt_ur' => 'اب سوال یہ ہے کہ ہمیں ایک طاقتور حکمران چاہیے یا ایک طاقتور آئین؟',
+        'excerpt_en' => 'The question now is whether we want a powerful ruler or a powerful constitution.',
+        'published_at' => '2026-12-26'],
+];
+
+function seed_articles(int $from = 0): void
+{
+    foreach (ARTICLES as $version => $a) {
+        if ($version <= $from || val('SELECT id FROM posts WHERE slug=?', [$a['slug']])) continue;
+        insert('posts', $a + [
+            'cover' => seed_photo("articles/{$a['slug']}.jpg", "{$a['slug']}.jpg"),
+            'body_ur' => file_get_contents(ROOT . "/app/articles/{$a['slug']}.html"), 'body_en' => '',
+        ]);
+    }
 }
