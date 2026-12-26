@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-const SCHEMA_VERSION = 4;
+const SCHEMA_VERSION = 5;
 
 /** Expands bilingual fields: ['title' => tr] becomes title_ur and title_en. */
 function columns(array $fields): array
@@ -58,7 +58,7 @@ function migrate_if_needed(): void
     if ($from < SCHEMA_VERSION) {
         create_tables();
         save_setting('schema_version', (string) SCHEMA_VERSION);
-        if ($from < 2) seed_columnists();
+        seed_columnists($from);
         seed_articles($from);
         settings(true);
     }
