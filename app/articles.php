@@ -19,6 +19,12 @@ const ARTICLES = [
         'excerpt_ur' => 'اب سوال یہ ہے کہ ہمیں ایک طاقتور حکمران چاہیے یا ایک طاقتور آئین؟',
         'excerpt_en' => 'The question now is whether we want a powerful ruler or a powerful constitution.',
         'published_at' => '2026-12-26'],
+    6 => ['slug' => 'tehzeeb-tameer-jamaliyat-1',
+        'title_ur' => 'تہذیب، تعمیر اور جمالیات: برصغیر کے تاریخی و ثقافتی تناظر میں (قسط اول)', 'title_en' => 'Civilisation, architecture and aesthetics in the history and culture of the subcontinent (Part 1)',
+        'category_ur' => 'تہذیب و ثقافت', 'category_en' => 'Civilisation and culture', 'author_ur' => 'میمونہ بابر', 'author_en' => 'Maimoona Babar',
+        'excerpt_ur' => 'عمارت ایک ایسی دستاویز ہے جسے کوئی بھی راہ گیر پڑھ سکتا ہے۔',
+        'excerpt_en' => 'A building is a document that any passer-by can read.',
+        'published_at' => '2026-12-27'],
 ];
 
 function seed_articles(int $from = 0): void
