@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-const SCHEMA_VERSION = 6;
+const SCHEMA_VERSION = 7;
 
 /** Expands bilingual fields: ['title' => tr] becomes title_ur and title_en. */
 function columns(array $fields): array

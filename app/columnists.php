@@ -26,6 +26,9 @@ function seed_columnists(int $from = 0): void
         ['muhammad-saqib', 'محمد ثاقب', 'Muhammad Saqib',
             ['علمِ کلام ان کی دلچسپی کا میدان ہے اور اس فن پر متعدد مضامین تحریر کر چکے ہیں۔ اسی کے ساتھ رد الحاد ان کی علمی سرگرمیوں کا خاص میدان ہے، جس پر انھوں نے خصوصی مضامین بھی لکھے ہیں۔ امام زاہد الکوثریؒ کی علمیات کے مترجم ہیں، نیز ڈاکٹر حمزہ محمد وسیم البکری کی کتب اور محاضرات کی ترجمانی بھی کرتے ہیں۔ ان کی علمی کاوشوں میں "نور الیقین فی تبیین اہل سنت المعتبرین"، "انجینئر محمد علی مرزا جہلمی کون ہے؟" اور "کتاب السنہ شیخ زاہد الکوثری کی نظر میں" شامل ہیں۔'],
             ['Muhammad Saqib is interested in theology (kalam) and has written many articles on it. The refutation of atheism is a special area of scholarly work, and the subject of dedicated articles. Muhammad Saqib translates the scholarly works of Imam Zahid al-Kawthari, and also renders the books and lectures of Dr Hamza Muhammad Waseem al-Bakri. These scholarly efforts include “Nur al-Yaqin fi Tabyin Ahl Sunnat al-Mu‘tabarin”, “Who is Engineer Muhammad Ali Mirza Jhelumi?” and “Kitab al-Sunnah in the view of Shaykh Zahid al-Kawthari”.'], 5],
+        ['maimoona-babar', 'میمونہ بابر', 'Maimoona Babar',
+            ['میمونہ بابر حافظۂ قرآن ہیں اور درسِ نظامی کی تحصیل کر چکی ہیں۔ دینی تعلیم کے ساتھ ساتھ انھوں نے بی اے بھی کیا ہے۔ مترجم ہیں اور قرآنیات، تاریخ اور تہذیب ان کی علمی دلچسپی کے خاص میدان ہیں۔'],
+            ['Maimoona Babar is a hafiza of the Qur’an and has completed the Dars-e-Nizami, along with a BA. She is a translator, and her main scholarly interests are Qur’anic studies, history and civilisation.'], 7],
     ] as $i => $columnist) {
         [$slug, $nameUr, $nameEn, $bioUr, $bioEn] = $columnist;
         if (($columnist[5] ?? 2) <= $from || val('SELECT id FROM columnists WHERE slug=?', [$slug])) continue;
