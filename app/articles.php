@@ -25,6 +25,12 @@ const ARTICLES = [
         'excerpt_ur' => 'عمارت ایک ایسی دستاویز ہے جسے کوئی بھی راہ گیر پڑھ سکتا ہے۔',
         'excerpt_en' => 'A building is a document that any passer-by can read.',
         'published_at' => '2026-12-27'],
+    8 => ['slug' => 'riwayat-aur-jadeed-uloom',
+        'title_ur' => 'روایت اور جدید علوم: تطبیق کی ضرورت یا آزادانہ ارتقا؟', 'title_en' => 'Tradition and modern knowledge: a need to reconcile, or independent evolution?',
+        'category_ur' => 'فکر و فلسفہ', 'category_en' => 'Thought and philosophy', 'author_ur' => 'وحید مراد', 'author_en' => 'Waheed Murad',
+        'excerpt_ur' => 'سماجی ہم آہنگی کے لیے فکری یکسانیت ضروری نہیں۔',
+        'excerpt_en' => 'Social harmony does not require uniformity of thought.',
+        'published_at' => '2026-12-28'],
 ];
 
 function seed_articles(int $from = 0): void
