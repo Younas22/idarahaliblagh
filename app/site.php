@@ -78,6 +78,7 @@ function show_article(string $table, string $slug): never
 
 function show_columnist(string $slug): never
 {
+    if (in_array($slug, ['basit-patafi', 'abdul-basit'], true)) redirect(url('columnists/basit-pitafi')); // older addresses
     $item = one('columnists', $slug);
     // Articles belong to a columnist when the post's author is the same name.
     page('columnist', ['title' => tr($item, 'title'), 'desc' => excerpt(tr($item, 'body')), 'image' => $item['cover'], 'item' => $item, 'posts' => published('posts', "AND author_ur=? AND author_ur<>''", [$item['title_ur']], 12)]);

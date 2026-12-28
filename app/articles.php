@@ -38,6 +38,12 @@ const ARTICLES = [
         'excerpt_ur' => 'انیسویں صدی کا آغاز برصغیر کے مسلمانوں کےلئے سیاسی بے یقینی، معاشی زوال اور نفسیاتی اکھاڑ پچھاڑ کا دور تھا۔',
         'excerpt_en' => 'For the Muslims of the subcontinent, the nineteenth century opened as an age of political uncertainty, economic decline and psychological upheaval.',
         'published_at' => '2026-12-28'],
+    10 => ['slug' => 'sainsi-inqilab-1',
+        'title_ur' => 'سائنسی انقلاب کی مابعد الطبیعاتی بنیادیں (قسط اول)', 'title_en' => 'The metaphysical foundations of the scientific revolution (Part 1)',
+        'category_ur' => 'فلسفہ و سائنس', 'category_en' => 'Philosophy and science', 'author_ur' => 'سمیع اللہ بخاری', 'author_en' => 'Samiullah Bukhari',
+        'excerpt_ur' => 'گراں خواب مغرب تاریک دور سے بیدار ہو رہا تھا۔',
+        'excerpt_en' => 'How a mathematical view of the universe, from Copernicus to Descartes and Hobbes, reshaped the idea of knowledge.',
+        'published_at' => '2026-12-28'],
 ];
 
 function seed_articles(int $from = 0): void
