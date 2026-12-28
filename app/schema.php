@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-const SCHEMA_VERSION = 10;
+const SCHEMA_VERSION = 11;
 
 /** Expands bilingual fields: ['title' => tr] becomes title_ur and title_en. */
 function columns(array $fields): array
@@ -61,6 +61,8 @@ function migrate_if_needed(): void
         seed_columnists($from);
         seed_articles($from);
         if ($from < 10) fix_pitafi_spelling();
+        // A correction the client approved; only this phrase, so edits made in the admin panel stay.
+        if ($from < 11) q("UPDATE posts SET body_ur = REPLACE(body_ur, 'اس کے اس مخفی پہلوؤں کو', 'اس کے ان مخفی پہلوؤں کو') WHERE slug='zawal-e-saltanat-1'");
         settings(true);
     }
     val("SELECT RELEASE_LOCK('idarah_migrate')");
