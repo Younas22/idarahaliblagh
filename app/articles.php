@@ -31,6 +31,13 @@ const ARTICLES = [
         'excerpt_ur' => 'سماجی ہم آہنگی کے لیے فکری یکسانیت ضروری نہیں۔',
         'excerpt_en' => 'Social harmony does not require uniformity of thought.',
         'published_at' => '2026-12-28'],
+    9 => ['slug' => 'zawal-e-saltanat-1',
+        'title_ur' => 'زوالِ سلطنت سے زوالِ اقدار تک: انیسویں صدی کے مسلم برصغیر میں تعلیمی و تہذیبی انحطاط (قسط اول)',
+        'title_en' => 'From the fall of an empire to the fall of values: educational and cultural decline in the nineteenth-century Muslim subcontinent (Part 1)',
+        'category_ur' => 'تاریخ و تعلیم', 'category_en' => 'History and education', 'author_ur' => 'محمد ارسلان', 'author_en' => 'Muhammad Arslan',
+        'excerpt_ur' => 'انیسویں صدی کا آغاز برصغیر کے مسلمانوں کےلئے سیاسی بے یقینی، معاشی زوال اور نفسیاتی اکھاڑ پچھاڑ کا دور تھا۔',
+        'excerpt_en' => 'For the Muslims of the subcontinent, the nineteenth century opened as an age of political uncertainty, economic decline and psychological upheaval.',
+        'published_at' => '2026-12-28'],
 ];
 
 function seed_articles(int $from = 0): void
