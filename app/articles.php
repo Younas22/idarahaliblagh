@@ -46,11 +46,22 @@ const ARTICLES = [
         'published_at' => '2026-12-28'],
     12 => ['slug' => 'khutuwat-ush-shaitan-1',
         'title_ur' => 'خطوات الشیطان: خط نمبر ۱', 'title_en' => 'The Screwtape Letters by C. S. Lewis: Letter 1, in Urdu translation',
-        'category_ur' => 'تراجم', 'category_en' => 'Translations', 'author_ur' => 'سمیع اللہ بخاری', 'author_en' => 'Samiullah Bukhari',
+        'category_ur' => 'گوشۂ ادب', 'category_en' => 'Literary corner', 'author_ur' => 'سمیع اللہ بخاری', 'author_en' => 'Samiullah Bukhari',
         'excerpt_ur' => 'سی ایس لیوس کی کتاب سے پہلا خط، ترجمہ: سمیع اللہ بخاری۔',
         'excerpt_en' => 'The first letter from the book by C. S. Lewis, translated into Urdu by Samiullah Bukhari.',
         'published_at' => '2026-12-29'],
 ];
+
+/** The introduction to the book came after its first letter was live: put it above the letter and move the post to گوشۂ ادب. */
+function add_screwtape_intro(): void
+{
+    $slug = 'khutuwat-ush-shaitan-1';
+    $letter = '<h2>خط نمبر ۱</h2>';
+    $full = file_get_contents(ROOT . "/app/articles/$slug.html");
+    $intro = substr($full, $start = strpos($full, '<h2>'), strpos($full, $letter) - $start);
+    q("UPDATE posts SET category_ur='گوشۂ ادب', category_en='Literary corner' WHERE slug=?", [$slug]);
+    q("UPDATE posts SET body_ur = REPLACE(body_ur, ?, ?) WHERE slug=? AND body_ur NOT LIKE '%کتاب کا تعارف%'", [$letter, $intro . $letter, $slug]);
+}
 
 function seed_articles(int $from = 0): void
 {

@@ -1,6 +1,7 @@
 <?php
 $back = ['posts' => ['blog', t('تمام مضامین', 'All articles')], 'magazines' => ['magazine', t('تمام شمارے', 'All issues')], 'departments' => ['departments', t('تمام شعبے', 'All departments')], 'pages' => ['', t('سرورق', 'Home')]][$table];
 $meta = array_filter([tr($item, 'category'), tr($item, 'author'), $table === 'magazines' ? tr($item, 'issue') : '', in_array($table, ['posts', 'magazines']) ? fdate($item['published_at']) : '']);
+if ($table === 'posts' && is_adab($item)) $back = ['adab', t('گوشۂ ادب', 'Literary corner')];
 ?>
 <?= page_head($title, implode(t('، ', ', '), $meta), back_link(...$back)) ?>
 <article class="mx-auto max-w-3xl px-5">

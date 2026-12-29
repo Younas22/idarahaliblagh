@@ -16,6 +16,7 @@ const FIELD_HELP = [
     'title' => ['نام یا عنوان لکھیں۔ یہ خانہ ضروری ہے۔', 'Write the name or title. This one is required.'],
     'slug' => ['ویب سائٹ کے پتے کا آخری حصہ۔ خالی چھوڑ دیں، خود بن جائے گا۔ شائع ہونے کے بعد نہ بدلیں، ورنہ پرانے لنک بند ہو جائیں گے۔', 'The last part of the web address. Leave it empty and it is made for you. Do not change it after publishing, or old links stop working.'],
     'category' => ['موضوع ایک دو لفظوں میں لکھیں، جیسے «تعلیم» یا «داخلہ»۔', 'The topic in one or two words, such as “Education” or “Admissions”.'],
+    'posts.category' => ['موضوع ایک دو لفظوں میں لکھیں، جیسے «تعلیم»۔ «گوشۂ ادب» لکھیں گے تو مضمون گوشۂ ادب کے صفحے پر بھی آئے گا۔', 'The topic in one or two words, such as “Education”. Write «گوشۂ ادب» in the Urdu box and the article also appears in the Literary corner.'],
     'author' => ['لکھنے والے کا نام۔', 'The writer’s name.'],
     'cover' => ['«فائل منتخب کریں» دبا کر تصویر چنیں، یا تصویر کھینچ کر یہاں چھوڑ دیں۔ بڑی تصویر خود چھوٹی ہو جاتی ہے۔', 'Press “Choose a file” to pick a picture, or drag one here. Large pictures are made smaller for you.'],
     'excerpt' => ['ایک دو جملوں میں خلاصہ، جو فہرست میں نظر آتا ہے۔', 'One or two sentences that appear in the list.'],

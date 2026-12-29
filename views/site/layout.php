@@ -13,7 +13,7 @@ $build = substr(md5(filemtime(ROOT . '/assets/css/tailwind.css') . filemtime(ROO
 $courses = published('courses');
 $latest = published('posts', '', [], 3);
 $groups = array_filter([t('باقاعدہ شعبے', 'Regular programmes') => array_filter($courses, fn($c) => $c['kind'] !== 'short'), t('مختصر اور علمی کورسز', 'Short and scholarly courses') => array_filter($courses, fn($c) => $c['kind'] === 'short')]);
-$publish = [['magazine', 'book', t('عرفان', 'Irfan'), t('سہ ماہی رسالہ', 'The quarterly journal')], ['blog', 'pen', t('بلاگ', 'Blog'), t('مضامین اور خبریں', 'Articles and news')], ['videos', 'play', t('ویڈیوز', 'Videos'), t('بیانات اور دروس', 'Lectures and lessons')], ['columnists', 'feather', t('کالم نگار', 'Columnists'), t('ہمارے لکھنے والے', 'The people who write for us')]];
+$publish = [['magazine', 'book', t('عرفان', 'Irfan'), t('سہ ماہی رسالہ', 'The quarterly journal')], ['blog', 'pen', t('بلاگ', 'Blog'), t('مضامین اور خبریں', 'Articles and news')], ['adab', 'books', t('گوشۂ ادب', 'Literary corner'), t('ادبی تحریریں اور تراجم', 'Literary writing and translations')], ['videos', 'play', t('ویڈیوز', 'Videos'), t('بیانات اور دروس', 'Lectures and lessons')], ['columnists', 'feather', t('کالم نگار', 'Columnists'), t('ہمارے لکھنے والے', 'The people who write for us')]];
 $pop = fn(string $id, string $label, string $current) => '<button type="button" class="navlink" aria-expanded="false" aria-controls="' . $id . '"' . $current . '>' . $label . icon('chevron', 'chev size-4') . '</button>';
 $all = [['departments', 'arch', t('شعبہ جات', 'Departments')], ['courses', 'cap', t('کورسز', 'Courses')], ['admissions', 'check', t('داخلہ', 'Admissions')], ['magazine', 'book', t('عرفان', 'Irfan')], ['blog', 'pen', t('بلاگ', 'Blog')], ['videos', 'play', t('ویڈیوز', 'Videos')], ['columnists', 'feather', t('کالم نگار', 'Columnists')], ['library', 'books', t('کتب خانہ', 'Library')], ['gallery', 'image', t('گیلری', 'Gallery')], ['notices', 'bell', t('اعلانات', 'Notices')], ['support', 'heart', t('تعاون', 'Support')], ['contact', 'phone', t('رابطہ', 'Contact')]];
 $social = array_filter(['youtube' => setting('youtube'), 'facebook' => setting('facebook'), 'instagram' => setting('instagram'), 'tiktok' => setting('tiktok')]);
@@ -79,7 +79,7 @@ $wa = 'https://wa.me/92' . ltrim(preg_replace('/\D/', '', setting('phone')), '0'
       </div>
       <a href="<?= url('admissions') ?>" class="navlink"<?= $cur('admissions') ?>><?= t('داخلہ', 'Admissions') ?></a>
       <div class="has-pop">
-        <?= $pop('pop-publish', t('نشر و اشاعت', 'Publications'), $cur('magazine', 'blog', 'videos', 'columnists')) ?>
+        <?= $pop('pop-publish', t('نشر و اشاعت', 'Publications'), $cur('magazine', 'blog', 'adab', 'videos', 'columnists')) ?>
         <div class="menu-pop wide end" id="pop-publish">
           <div><?php foreach ($publish as [$to, $ic, $label, $note]): ?><a class="pop-main" href="<?= url($to) ?>"><?= icon($ic) ?><span><?= $label ?><small><?= $note ?></small></span></a><?php endforeach ?></div>
           <?php if ($latest): ?><div><p class="pop-title"><?= t('تازہ بلاگ', 'Latest from the blog') ?></p>
@@ -142,6 +142,7 @@ $wa = 'https://wa.me/92' . ltrim(preg_replace('/\D/', '', setting('phone')), '0'
       <?php foreach ($courses as $c): ?><a class="ripple flex justify-between gap-3 rounded-xl py-1.5 ps-8 pe-2 hover:bg-tint" href="<?= url('courses') ?>#course-<?= $c['id'] ?>"><?= e(tr($c, 'title')) ?><span class="shrink-0 text-sm text-muted"><?= e(tr($c, 'duration')) ?></span></a><?php endforeach ?></details>
     <?php if ($latest): ?><details class="faq mb-3 border-b border-line"><summary class="flex items-center gap-3 px-2 py-3 font-semibold"><i class="nuqta"></i><?= t('تازہ بلاگ', 'Latest from the blog') ?><?= icon('chevron', 'chev ms-auto size-5') ?></summary>
       <?php foreach ($latest as $p): ?><a class="ripple block rounded-xl py-1.5 ps-8 pe-2 hover:bg-tint" href="<?= url('blog/' . rawurlencode($p['slug'])) ?>"><?= e(tr($p, 'title')) ?></a><?php endforeach ?></details><?php endif ?>
+    <a class="ripple flex items-center gap-3 rounded-xl px-2 py-1.5 hover:bg-tint" href="<?= url('adab') ?>"><i class="nuqta"></i><?= t('گوشۂ ادب', 'Literary corner') ?></a>
     <?php foreach ($menuPages as $p): ?><a class="ripple flex items-center gap-3 rounded-xl px-2 py-1.5 hover:bg-tint" href="<?= url('page/' . rawurlencode($p['slug'])) ?>"><i class="nuqta"></i><?= e(tr($p, 'title')) ?></a><?php endforeach ?>
   </div>
   <div class="mt-4 flex gap-3">

@@ -50,6 +50,7 @@ function site_dispatch(string $path): void
     match ($section) {
         '' => page('home', ['desc' => trs('hero')]),
         'blog' => $slug !== '' ? show_article('posts', $slug) : blog_list(),
+        'adab' => blog_list(true),
         'magazine' => $slug !== '' ? show_article('magazines', $slug) : page('magazine', ['title' => t('سہ ماہی عرفان', 'The quarterly Irfan'), 'items' => published('magazines')]),
         'departments' => $slug !== '' ? show_article('departments', $slug) : page('departments', ['title' => t('شعبہ جات', 'Departments'), 'items' => published('departments')]),
         'columnists' => $slug !== '' ? show_columnist($slug) : page('columnists', ['title' => t('کالم نگار', 'Columnists'), 'items' => published('columnists')]),
@@ -84,12 +85,15 @@ function show_columnist(string $slug): never
     page('columnist', ['title' => tr($item, 'title'), 'desc' => excerpt(tr($item, 'body')), 'image' => $item['cover'], 'item' => $item, 'posts' => published('posts', "AND author_ur=? AND author_ur<>''", [$item['title_ur']], 12)]);
 }
 
-function blog_list(): never
+/** All blog posts, or only the literary corner (گوشۂ ادب): the posts whose category has that name, in any of its spellings. */
+function blog_list(bool $adab = false): never
 {
     $n = max(1, (int) ($_GET['p'] ?? 1));
-    $items = published('posts', '', [], 13, ($n - 1) * 12);
-    page('blog', ['title' => t('بلاگ', 'Blog'), 'items' => array_slice($items, 0, 12), 'more' => count($items) > 12, 'n' => $n]);
+    $items = published('posts', $adab ? "AND category_ur LIKE 'گوش%ادب%'" : '', [], 13, ($n - 1) * 12);
+    page('blog', ['title' => $adab ? t('گوشۂ ادب', 'Literary corner') : t('بلاگ', 'Blog'), 'adab' => $adab, 'items' => array_slice($items, 0, 12), 'more' => count($items) > 12, 'n' => $n]);
 }
+
+function is_adab(array $post): bool { return (bool) preg_match('/^\s*گوش.*ادب/u', (string) ($post['category_ur'] ?? '')); }
 
 function search_page(): never
 {
@@ -131,7 +135,7 @@ function save_application(): never
 
 function sitemap(): never
 {
-    $paths = ['', 'departments', 'courses', 'admissions', 'blog', 'magazine', 'videos', 'columnists', 'library', 'gallery', 'notices', 'contact', 'support'];
+    $paths = ['', 'departments', 'courses', 'admissions', 'blog', 'adab', 'magazine', 'videos', 'columnists', 'library', 'gallery', 'notices', 'contact', 'support'];
     foreach (['posts' => 'blog/', 'magazines' => 'magazine/', 'departments' => 'departments/', 'columnists' => 'columnists/', 'pages' => 'page/'] as $table => $base)
         foreach (published($table) as $r) $paths[] = $base . rawurlencode($r['slug']);
     header('Content-Type: application/xml; charset=utf-8');

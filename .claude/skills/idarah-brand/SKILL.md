@@ -17,6 +17,7 @@ description: Facts, wording, brand rules and code map for the Idarah Al-Iblagh m
 - Quarterly journal: «عرفان» / Irfan. The full supplied text, Urdu and English, is in `app/seed.php`.
 - Columnists (کالم نگار): the first five, with their supplied Urdu text, are in `app/columnists.php`. A blog post belongs to a columnist when its author is the same Urdu name.
 - Articles the client sends in chat are added once through `app/articles.php` (text in `app/articles/`, picture in `assets/img/articles/`) with a higher `SCHEMA_VERSION`; after that they are edited in the admin panel. Keep the author's words as sent.
+- گوشۂ ادب (Literary corner) is `/adab`: the blog posts whose Urdu category is «گوشۂ ادب».
 - The live site's content is edited in the admin panel, so the database can be newer than the seed.
 
 ## Voice
