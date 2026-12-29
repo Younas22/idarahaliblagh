@@ -44,6 +44,12 @@ const ARTICLES = [
         'excerpt_ur' => 'گراں خواب مغرب تاریک دور سے بیدار ہو رہا تھا۔',
         'excerpt_en' => 'How a mathematical view of the universe, from Copernicus to Descartes and Hobbes, reshaped the idea of knowledge.',
         'published_at' => '2026-12-28'],
+    12 => ['slug' => 'khutuwat-ush-shaitan-1',
+        'title_ur' => 'خطوات الشیطان: خط نمبر ۱', 'title_en' => 'The Screwtape Letters by C. S. Lewis: Letter 1, in Urdu translation',
+        'category_ur' => 'تراجم', 'category_en' => 'Translations', 'author_ur' => 'سمیع اللہ بخاری', 'author_en' => 'Samiullah Bukhari',
+        'excerpt_ur' => 'سی ایس لیوس کی کتاب سے پہلا خط، ترجمہ: سمیع اللہ بخاری۔',
+        'excerpt_en' => 'The first letter from the book by C. S. Lewis, translated into Urdu by Samiullah Bukhari.',
+        'published_at' => '2026-12-29'],
 ];
 
 function seed_articles(int $from = 0): void
