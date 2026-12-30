@@ -62,6 +62,12 @@ const ARTICLES = [
         'excerpt_ur' => 'اللہ تعالیٰ کی مخلوقات کا وجود کس طرح ہوتا ہے؟ امام اشعریؒ، جمہور احناف اور امام سرخسیؒ و امام بزدویؒ کے اقوال۔',
         'excerpt_en' => 'How do created things come to exist? The views of Imam al-Ash‘ari, the majority of the Hanafis, and Imams al-Sarakhsi and al-Bazdawi.',
         'published_at' => '2026-12-30'],
+    16 => ['slug' => 'lafz-maa-se-ijtinab',
+        'title_ur' => 'ذات و صفات کے تعلق میں لفظ "مع" سے اجتناب کی حکمت', 'title_en' => 'Why scholars avoid the word “with” for the Divine Being and His attributes',
+        'category_ur' => 'علمِ کلام', 'category_en' => 'Theology (kalam)', 'author_ur' => 'محمد ثاقب', 'author_en' => 'Muhammad Saqib',
+        'excerpt_ur' => 'امام ابو شکور سالمی رحمہ اللہ نے صفاتِ الٰہیہ کے اثبات کے ضمن میں ایک نہایت دقیق اور اصولی نکتہ بیان کیا ہے۔',
+        'excerpt_en' => 'A precise point from Imam Abu Shakur al-Salimi on how to speak of the Divine attributes.',
+        'published_at' => '2026-12-30'],
 ];
 
 /** The introduction to the book came after its first letter was live: put it above the letter and move the post to گوشۂ ادب. */
