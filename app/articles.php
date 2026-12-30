@@ -56,6 +56,12 @@ const ARTICLES = [
         'excerpt_ur' => '"مکان" کا لزوم صرف مادی دنیا اور مخلوقات تک محدود ہے، جب کہ ذاتِ حق اس سے منزہ ہے۔',
         'excerpt_en' => 'Being in a place is necessary only for the material world and created things; the Divine Being is free of it.',
         'published_at' => '2026-12-30'],
+    15 => ['slug' => 'takween-e-alam',
+        'title_ur' => 'مسئلۂ تکوینِ عالم اور امرِ ’’کُن‘‘', 'title_en' => 'The bringing of the world into being, and the command “Be”',
+        'category_ur' => 'علمِ کلام', 'category_en' => 'Theology (kalam)', 'author_ur' => 'محمد ثاقب', 'author_en' => 'Muhammad Saqib',
+        'excerpt_ur' => 'اللہ تعالیٰ کی مخلوقات کا وجود کس طرح ہوتا ہے؟ امام اشعریؒ، جمہور احناف اور امام سرخسیؒ و امام بزدویؒ کے اقوال۔',
+        'excerpt_en' => 'How do created things come to exist? The views of Imam al-Ash‘ari, the majority of the Hanafis, and Imams al-Sarakhsi and al-Bazdawi.',
+        'published_at' => '2026-12-30'],
 ];
 
 /** The introduction to the book came after its first letter was live: put it above the letter and move the post to گوشۂ ادب. */
