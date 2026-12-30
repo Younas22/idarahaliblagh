@@ -68,6 +68,12 @@ const ARTICLES = [
         'excerpt_ur' => 'امام ابو شکور سالمی رحمہ اللہ نے صفاتِ الٰہیہ کے اثبات کے ضمن میں ایک نہایت دقیق اور اصولی نکتہ بیان کیا ہے۔',
         'excerpt_en' => 'A precise point from Imam Abu Shakur al-Salimi on how to speak of the Divine attributes.',
         'published_at' => '2026-12-30'],
+    17 => ['slug' => 'iman-e-istidlali',
+        'title_ur' => 'ایمانِ استدلالی اور دلیلِ عقلی: علامہ خادمی رحمہ اللہ کے تأمل کی علمی توضیح', 'title_en' => 'Reasoned faith and rational proof: explaining a remark by Allamah al-Khadimi',
+        'category_ur' => 'علمِ کلام', 'category_en' => 'Theology (kalam)', 'author_ur' => 'محمد ثاقب', 'author_en' => 'Muhammad Saqib',
+        'excerpt_ur' => 'علمِ عقائد میں ایک اہم بحث یہ ہے کہ کیا ایمان کے صحیح ہونے کے لیے ہر اعتقادی مسئلے پر عقلی دلیل کا قائم کرنا ضروری ہے؟',
+        'excerpt_en' => 'Does sound faith require a rational proof for every article of belief? The Maturidi view, with the notes of Shaykh Saif Ali al-Asri.',
+        'published_at' => '2026-12-30'],
 ];
 
 /** The introduction to the book came after its first letter was live: put it above the letter and move the post to گوشۂ ادب. */
