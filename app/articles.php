@@ -50,6 +50,12 @@ const ARTICLES = [
         'excerpt_ur' => 'سی ایس لیوس کی کتاب سے پہلا خط، ترجمہ: سمیع اللہ بخاری۔',
         'excerpt_en' => 'The first letter from the book by C. S. Lewis, translated into Urdu by Samiullah Bukhari.',
         'published_at' => '2026-12-29'],
+    14 => ['slug' => 'makan-ki-nafi',
+        'title_ur' => 'خالقِ کائنات کے لیے مکان کی نفی اور اس پر وارد ہونے والے اعتراض کا کلامی جائزہ', 'title_en' => 'The Creator is beyond place: a theological answer to an objection',
+        'category_ur' => 'علمِ کلام', 'category_en' => 'Theology (kalam)', 'author_ur' => 'محمد ثاقب', 'author_en' => 'Muhammad Saqib',
+        'excerpt_ur' => '"مکان" کا لزوم صرف مادی دنیا اور مخلوقات تک محدود ہے، جب کہ ذاتِ حق اس سے منزہ ہے۔',
+        'excerpt_en' => 'Being in a place is necessary only for the material world and created things; the Divine Being is free of it.',
+        'published_at' => '2026-12-30'],
 ];
 
 /** The introduction to the book came after its first letter was live: put it above the letter and move the post to گوشۂ ادب. */
