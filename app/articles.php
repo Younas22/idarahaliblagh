@@ -74,6 +74,12 @@ const ARTICLES = [
         'excerpt_ur' => 'علمِ عقائد میں ایک اہم بحث یہ ہے کہ کیا ایمان کے صحیح ہونے کے لیے ہر اعتقادی مسئلے پر عقلی دلیل کا قائم کرنا ضروری ہے؟',
         'excerpt_en' => 'Does sound faith require a rational proof for every article of belief? The Maturidi view, with the notes of Shaykh Saif Ali al-Asri.',
         'published_at' => '2026-12-30'],
+    18 => ['slug' => 'khutuwat-ush-shaitan-2',
+        'title_ur' => 'خطوات الشیطان: خط نمبر ۲', 'title_en' => 'The Screwtape Letters by C. S. Lewis: Letter 2, in Urdu translation',
+        'category_ur' => 'گوشۂ ادب', 'category_en' => 'Literary corner', 'author_ur' => 'سمیع اللہ بخاری', 'author_en' => 'Samiullah Bukhari',
+        'excerpt_ur' => 'سی ایس لیوس کی کتاب سے دوسرا خط، ترجمہ: سمیع اللہ بخاری۔',
+        'excerpt_en' => 'The second letter from the book by C. S. Lewis, translated into Urdu by Samiullah Bukhari.',
+        'published_at' => '2026-12-31'],
 ];
 
 /** The introduction to the book came after its first letter was live: put it above the letter and move the post to گوشۂ ادب. */
